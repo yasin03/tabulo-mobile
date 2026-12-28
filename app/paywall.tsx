@@ -8,12 +8,14 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/ui/AppText';
 import { PRIVACY_POLICY_URL, TERMS_URL } from '@/config/legal';
+import { analyticsPackage, isPaywallSource } from '@/core/analytics';
 import { FREE_LIMITS, PREMIUM_FEATURES, type PremiumFeature } from '@/config/plans';
 import { PlanCard } from '@/features/premium/PlanCard';
 import { PremiumFeatureList } from '@/features/premium/PremiumFeatureList';
 import { useRestorePurchases } from '@/features/premium/useRestorePurchases';
 import { toIsoDate } from '@/core/dates';
 import { useDates } from '@/lib/dates';
+import { track } from '@/lib/analytics';
 import { haptics } from '@/lib/haptics';
 import { useIsPremium, useSubscriptionTerm } from '@/lib/premium';
 import { useColors } from '@/lib/theme';
@@ -47,8 +49,10 @@ export default function PaywallScreen() {
   const { toast } = useToast();
   const colors = useColors();
   const insets = useSafeAreaInsets();
-  const params = useLocalSearchParams<{ feature?: string }>();
+  const params = useLocalSearchParams<{ feature?: string; source?: string }>();
   const feature = isFeature(params.feature) ? params.feature : undefined;
+  // Kaynaksız açıldıysa (ör. `tabulo://paywall`) derin bağlantıdır.
+  const source = isPaywallSource(params.source) ? params.source : 'deep_link';
   const isPremium = useIsPremium();
   const term = useSubscriptionTerm();
   const dates = useDates();
@@ -62,6 +66,14 @@ export default function PaywallScreen() {
   const [busy, setBusy] = useState<Busy>(null);
   // Çift dokunuş ikinci bir satın alma başlatmasın.
   const running = useRef(false);
+  const shownTracked = useRef(false);
+
+  // Premium kullanıcının açtığı "Aboneliği yönet" görünümü paywall sayılmaz.
+  useEffect(() => {
+    if (isPremium || shownTracked.current) return;
+    shownTracked.current = true;
+    track('paywall_shown', { source, feature: feature ?? null });
+  }, [isPremium, source, feature]);
 
   const fetchPlans = useCallback(() => {
     loadPlans()
@@ -104,16 +116,24 @@ export default function PaywallScreen() {
 
   const purchase = () =>
     run('purchase', async () => {
-      if (!selectedId) return;
+      const plan = plans.state === 'ready' ? plans.plans.find((p) => p.id === selectedId) : null;
+      if (!plan) return;
+      const props = { package: analyticsPackage(plan.period) };
+      track('purchase_started', props);
       try {
-        const result = await purchasePlan(selectedId);
+        const result = await purchasePlan(plan.id);
         if (result.outcome === 'purchased') {
+          track('purchase_completed', props);
           setStatus(result.status);
           unlocked();
         } else if (result.outcome === 'pending') {
+          track('purchase_pending', props);
           Alert.alert(t('premium.pendingTitle'), t('premium.pendingMessage'));
+        } else {
+          track('purchase_cancelled', props);
         }
       } catch (error) {
+        track('purchase_failed', props);
         if (__DEV__) console.warn('[purchase]', error);
         haptics.error();
         toast.show({ variant: 'danger', label: t('premium.purchaseFailed') });

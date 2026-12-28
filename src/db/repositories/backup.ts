@@ -40,6 +40,18 @@ export function createBackupRepo(db: Db) {
     },
 
     /**
+     * Kullanım analitiğinin "ilk kayıt" bayrakları için: hiç cari ve devir dışında hareket eklenmiş mi
+     * (silinmişler dahil)? Analitikten önce kurulmuş uygulamada ilk olaylar yanlışlıkla gönderilmesin.
+     */
+    async hasRecords(): Promise<{ contacts: boolean; entries: boolean }> {
+      const rows = db.all<{ contacts: number; entries: number }>(
+        sql`SELECT EXISTS (SELECT 1 FROM contacts) AS contacts,
+                   EXISTS (SELECT 1 FROM transactions WHERE movement_type <> 'opening') AS entries`,
+      );
+      return { contacts: !!rows[0]?.contacts, entries: !!rows[0]?.entries };
+    },
+
+    /**
      * Mevcut verilerin tamamını siler ve yedektekileri yükler; tek transaction'dır, herhangi bir hata
      * (yabancı anahtar, NOT NULL…) olursa hiçbir şey değişmez. `tables` `parseBackup` ile doğrulanmış olmalı.
      * Ardından hazır kayıt adları uygulama diline uydurulur (açılıştaki gibi).

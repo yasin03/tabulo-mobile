@@ -21,6 +21,7 @@ import type { RecurringPaymentListItem } from '@/db/repositories';
 import { useMoney } from '@/lib/business';
 import { useDates } from '@/lib/dates';
 import { errorMessage } from '@/lib/errors';
+import { trackOnce } from '@/lib/analytics';
 import { haptics } from '@/lib/haptics';
 import { useColors } from '@/lib/theme';
 import { useConfirmDiscard } from '@/lib/useConfirmDiscard';
@@ -67,6 +68,7 @@ export function PaymentForm({ recurring, accounts, initialValues, today }: Payme
   const save = async (output: PaymentFormOutput) => {
     try {
       const result = await recurringPaymentsRepo.markPaid(recurring.id, output);
+      trackOnce('first_entry_added', { movement_type: recurring.movementType });
       setLastAccountId(output.accountId);
       haptics.success();
       toast.show({

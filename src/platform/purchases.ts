@@ -61,6 +61,18 @@ export function isPurchasesAvailable(): boolean {
   return configured;
 }
 
+/**
+ * RevenueCat → PostHog entegrasyonu satın alma olaylarını bu kimlikle PostHog'a bağlar (`$posthogUserId`).
+ * `null` eşlemeyi kaldırır (kullanıcı kullanım verisi paylaşımını kapattı). RevenueCat yapılandırılmadan
+ * çağrılırsa bir şey yapmaz.
+ */
+export function setAnalyticsUserId(distinctId: string | null): void {
+  if (!configured) return;
+  Purchases.setAttributes({ $posthogUserId: distinctId }).catch((error: unknown) => {
+    if (__DEV__) console.warn('[purchases] setAttributes', error);
+  });
+}
+
 function toCache(info: CustomerInfo): PremiumCache {
   const entitlement = info.entitlements.active[PREMIUM_ENTITLEMENT];
   return {

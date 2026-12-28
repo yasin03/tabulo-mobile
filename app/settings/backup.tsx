@@ -81,7 +81,7 @@ export default function BackupScreen() {
   };
 
   const backup = () => {
-    if (!requirePremium('backup')) return;
+    if (!requirePremium('backup', 'backup')) return;
     return run('create', async () => {
       try {
         const { uri, kind } = await createBackup(language);

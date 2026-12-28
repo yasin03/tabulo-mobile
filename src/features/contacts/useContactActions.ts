@@ -23,7 +23,7 @@ export function useContactLimit() {
   return useCallback(async (): Promise<boolean> => {
     if (canAddActiveContact(await contactsRepo.countActive(), isPremium)) return true;
     haptics.warning();
-    openPaywall('unlimitedContacts');
+    openPaywall('limit_reached', 'unlimitedContacts');
     return false;
   }, [isPremium]);
 }

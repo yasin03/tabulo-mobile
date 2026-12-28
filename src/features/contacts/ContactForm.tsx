@@ -23,6 +23,7 @@ import { callingCode } from '@/core/validation';
 import { contactsRepo } from '@/db';
 import { useMoney } from '@/lib/business';
 import { errorMessage } from '@/lib/errors';
+import { trackOnce } from '@/lib/analytics';
 import { haptics } from '@/lib/haptics';
 import { useConfirmDiscard } from '@/lib/useConfirmDiscard';
 import { zodResolver } from '@/lib/zodResolver';
@@ -82,8 +83,12 @@ export function ContactForm({ mode, contactId, initialValues }: ContactFormProps
       contact.status === 'active' && (isNew || initialValues?.status !== 'active');
     if (becomesActive && !(await ensureCanActivate())) return;
     try {
-      if (isNew) await contactsRepo.create(contact, opening ?? undefined);
-      else await contactsRepo.update(contactId, contact);
+      if (isNew) {
+        await contactsRepo.create(contact, opening ?? undefined);
+        trackOnce('first_client_added', { contact_type: contact.role });
+      } else {
+        await contactsRepo.update(contactId, contact);
+      }
       haptics.success();
       toast.show({ variant: 'success', label: t('contacts.saved') });
       leave();

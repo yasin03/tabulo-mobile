@@ -26,7 +26,7 @@ export function useAccountLimit() {
     async (type: AccountType): Promise<boolean> => {
       if (canAddActiveAccount(type, await accountsRepo.countActive(), isPremium)) return true;
       haptics.warning();
-      openPaywall('unlimitedAccounts');
+      openPaywall('limit_reached', 'unlimitedAccounts');
       return false;
     },
     [isPremium],

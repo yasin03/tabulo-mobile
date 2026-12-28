@@ -219,7 +219,7 @@ export default function ContactDetailScreen() {
         due={due}
         hasPhone={!!contact.phone}
         onSendStatement={() => {
-          if (requirePremium('whatsappStatement')) {
+          if (requirePremium('whatsappStatement', 'export_pdf')) {
             router.push({ pathname: '/export/statement', params: { contactId: contact.id } });
           }
         }}

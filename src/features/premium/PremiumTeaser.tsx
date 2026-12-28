@@ -4,11 +4,19 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { AppText } from '@/components/ui/AppText';
+import type { PaywallSource } from '@/core/analytics';
 import { openPaywall } from '@/lib/premium';
 import { useColors } from '@/lib/theme';
 
 /** Kilitli Premium alanının yerine: kısa tanıtım + "Premium'a geç" (7.9, 6.8). */
-export function PremiumTeaser({ feature }: { feature: 'charts' | 'export' }) {
+export function PremiumTeaser({
+  feature,
+  source,
+}: {
+  feature: 'charts' | 'export';
+  /** Paywall'un nereden açıldığı (analitik). */
+  source: PaywallSource;
+}) {
   const { t } = useTranslation();
   const colors = useColors();
   return (
@@ -22,7 +30,11 @@ export function PremiumTeaser({ feature }: { feature: 'charts' | 'export' }) {
       <AppText className="text-center text-[13px] leading-[19px] text-muted">
         {t(`premium.teaser.${feature}.description`)}
       </AppText>
-      <Button variant="primary" className="self-stretch" onPress={() => openPaywall(feature)}>
+      <Button
+        variant="primary"
+        className="self-stretch"
+        onPress={() => openPaywall(source, feature)}
+      >
         <Button.Label>{t('premium.upgrade')}</Button.Label>
       </Button>
     </View>

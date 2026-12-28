@@ -24,6 +24,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { DatabaseGate } from '@/components/DatabaseGate';
 import { fontFamilies } from '@/core/theme/tokens';
+import { AnalyticsProvider, AnalyticsSync } from '@/features/analytics/AnalyticsSync';
 import { NotificationSync } from '@/features/notifications/NotificationSync';
 import { PremiumSync } from '@/features/premium/PremiumSync';
 import { AppLock } from '@/features/security/AppLock';
@@ -56,30 +57,33 @@ export default function RootLayout() {
   if (!fontsReady) return null;
 
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
-      <SafeAreaProvider>
-        <KeyboardProvider>
-          <HeroUINativeProvider
-            config={{
-              textProps: { maxFontSizeMultiplier: 2 },
-              textInputProps: { maxFontSizeMultiplier: 2 },
-              devInfo: { stylingPrinciples: false },
-            }}
-          >
-            <DatabaseGate>
-              <BusinessProvider>
-                <RootStack />
-                <NotificationSync />
-                <PremiumSync />
-              </BusinessProvider>
-            </DatabaseGate>
-            <AppLock />
-            <StatusBar style="auto" />
-            <NavigationBar style="auto" />
-          </HeroUINativeProvider>
-        </KeyboardProvider>
-      </SafeAreaProvider>
-    </GestureHandlerRootView>
+    <AnalyticsProvider>
+      <GestureHandlerRootView style={{ flex: 1 }}>
+        <SafeAreaProvider>
+          <KeyboardProvider>
+            <HeroUINativeProvider
+              config={{
+                textProps: { maxFontSizeMultiplier: 2 },
+                textInputProps: { maxFontSizeMultiplier: 2 },
+                devInfo: { stylingPrinciples: false },
+              }}
+            >
+              <DatabaseGate>
+                <BusinessProvider>
+                  <RootStack />
+                  <NotificationSync />
+                  <PremiumSync />
+                  <AnalyticsSync />
+                </BusinessProvider>
+              </DatabaseGate>
+              <AppLock />
+              <StatusBar style="auto" />
+              <NavigationBar style="auto" />
+            </HeroUINativeProvider>
+          </KeyboardProvider>
+        </SafeAreaProvider>
+      </GestureHandlerRootView>
+    </AnalyticsProvider>
   );
 }
 

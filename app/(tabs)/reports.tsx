@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { ChartColumn, Share } from 'lucide-react-native';
 import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -26,6 +26,7 @@ import { PremiumTeaser } from '@/features/premium/PremiumTeaser';
 import { IncomeExpenseChart } from '@/features/reports/IncomeExpenseChart';
 import { PeriodSelector } from '@/features/reports/PeriodSelector';
 import { ReportSummary } from '@/features/reports/ReportSummary';
+import { track } from '@/lib/analytics';
 import { useMoney } from '@/lib/business';
 import { useDates } from '@/lib/dates';
 import { useIsPremium, usePremiumGate } from '@/lib/premium';
@@ -47,6 +48,9 @@ export default function ReportsScreen() {
   const weekStart = weekStartFor(dates.locale);
   const [period, setPeriod] = useState<Period>(() => periodContaining('month', today, 1));
   const [rangeSheet, setRangeSheet] = useState({ isOpen: false, key: 0 });
+
+  // Sekmeye her gelişte bir kez.
+  useFocusEffect(useCallback(() => track('report_viewed'), []));
 
   // Hesap bakiyeleri dönem sonundaki durumdur; dönem sürüyorsa bugün.
   const asOf = period.to < today ? period.to : today;
@@ -143,7 +147,7 @@ export default function ReportsScreen() {
         <Pressable
           accessibilityRole="button"
           onPress={() => {
-            if (!requirePremium('export')) return;
+            if (!requirePremium('export', 'export_report')) return;
             router.push({
               pathname: '/export/report',
               params: { source: 'report', unit: period.unit, from, to },
@@ -180,7 +184,9 @@ export default function ReportsScreen() {
         />
       ) : null}
 
-      {data && hasTransactions && !isPremium ? <PremiumTeaser feature="charts" /> : null}
+      {data && hasTransactions && !isPremium ? (
+        <PremiumTeaser feature="charts" source="charts" />
+      ) : null}
 
       {data && hasTransactions && isPremium ? (
         <>

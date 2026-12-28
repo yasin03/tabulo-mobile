@@ -77,7 +77,7 @@ export function AttachmentsField({
           accessibilityRole="button"
           accessibilityLabel={t('attachments.add')}
           onPress={() => {
-            if (requirePremium('attachments')) setMenuOpen(true);
+            if (requirePremium('attachments', 'attachments')) setMenuOpen(true);
           }}
           style={{ width: THUMB_SIZE, height: THUMB_SIZE }}
           className="items-center justify-center gap-1 rounded-xl border border-dashed border-border bg-surface active:opacity-70"

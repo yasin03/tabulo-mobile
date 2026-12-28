@@ -31,6 +31,8 @@ type PreferencesState = {
   privacyScreen: boolean;
   /** Ana sayfa özet kartlarından son görülen (kaydırınca değişir). */
   homeSummaryCard: HomeSummaryCard;
+  /** Anonim kullanım verisi (PostHog) gönderilsin mi; varsayılan açık, Ayarlar → Güvenlik. */
+  analyticsEnabled: boolean;
   setTheme: (theme: ThemePreference) => void;
   setLanguage: (language: Language) => void;
   setLastAccountId: (id: string) => void;
@@ -42,7 +44,11 @@ type PreferencesState = {
   setAppLockTimeout: (timeout: LockTimeout) => void;
   setPrivacyScreen: (enabled: boolean) => void;
   setHomeSummaryCard: (card: HomeSummaryCard) => void;
-  /** Ayarları varsayılana döndürür (Ayarlar → Verileri sil); ilk açılış ve son yedek tarihi korunur. */
+  setAnalyticsEnabled: (enabled: boolean) => void;
+  /**
+   * Ayarları varsayılana döndürür (Ayarlar → Verileri sil); ilk açılış, son yedek tarihi ve kullanım verisi
+   * tercihi korunur (kapatan kullanıcının paylaşımı habersizce yeniden açılmasın).
+   */
   resetSettings: () => void;
 };
 
@@ -59,6 +65,7 @@ type PersistedPreferences = Pick<
   | 'appLockTimeout'
   | 'privacyScreen'
   | 'homeSummaryCard'
+  | 'analyticsEnabled'
 >;
 
 const DEFAULT_SETTINGS = {
@@ -71,7 +78,7 @@ const DEFAULT_SETTINGS = {
   appLockTimeout: 'immediate',
   privacyScreen: true,
   homeSummaryCard: 'cashFlow',
-} satisfies Omit<PersistedPreferences, 'lastBackupDate' | 'onboardingDone'>;
+} satisfies Omit<PersistedPreferences, 'lastBackupDate' | 'onboardingDone' | 'analyticsEnabled'>;
 
 export const usePreferences = create<PreferencesState>()(
   persist(
@@ -79,6 +86,7 @@ export const usePreferences = create<PreferencesState>()(
       ...DEFAULT_SETTINGS,
       lastBackupDate: null,
       onboardingDone: false,
+      analyticsEnabled: true,
       setTheme: (theme) => set({ theme }),
       setLanguage: (language) => set({ language }),
       setLastAccountId: (lastAccountId) => set({ lastAccountId }),
@@ -90,6 +98,7 @@ export const usePreferences = create<PreferencesState>()(
       setAppLockTimeout: (appLockTimeout) => set({ appLockTimeout }),
       setPrivacyScreen: (privacyScreen) => set({ privacyScreen }),
       setHomeSummaryCard: (homeSummaryCard) => set({ homeSummaryCard }),
+      setAnalyticsEnabled: (analyticsEnabled) => set({ analyticsEnabled }),
       resetSettings: () => set(DEFAULT_SETTINGS),
     }),
     {
@@ -113,6 +122,7 @@ export const usePreferences = create<PreferencesState>()(
         appLockTimeout: s.appLockTimeout,
         privacyScreen: s.privacyScreen,
         homeSummaryCard: s.homeSummaryCard,
+        analyticsEnabled: s.analyticsEnabled,
       }),
     },
   ),

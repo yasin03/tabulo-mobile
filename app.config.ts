@@ -10,7 +10,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   name: 'Tabulo',
   slug: 'tabulo',
   scheme: 'tabulo',
-  version: '1.0',
+  version: '1.1',
   orientation: 'portrait',
   userInterfaceStyle: 'automatic',
   backgroundColor: LIGHT_BACKGROUND,
@@ -21,6 +21,25 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     infoPlist: {
       CFBundleAllowMixedLocalizations: true,
       ITSAppUsesNonExemptEncryption: false,
+    },
+    // Kullanım analitiği (PostHog): anonim cihaz kimliği + uygulama içi etkileşim, yalnızca analiz amaçlı;
+    // kimliğe bağlı değil, takip (tracking) yok. App Store Connect → App Privacy beyanıyla aynı olmalı.
+    privacyManifests: {
+      NSPrivacyTracking: false,
+      NSPrivacyCollectedDataTypes: [
+        {
+          NSPrivacyCollectedDataType: 'NSPrivacyCollectedDataTypeProductInteraction',
+          NSPrivacyCollectedDataTypeLinked: false,
+          NSPrivacyCollectedDataTypeTracking: false,
+          NSPrivacyCollectedDataTypePurposes: ['NSPrivacyCollectedDataTypePurposeAnalytics'],
+        },
+        {
+          NSPrivacyCollectedDataType: 'NSPrivacyCollectedDataTypeDeviceID',
+          NSPrivacyCollectedDataTypeLinked: false,
+          NSPrivacyCollectedDataTypeTracking: false,
+          NSPrivacyCollectedDataTypePurposes: ['NSPrivacyCollectedDataTypePurposeAnalytics'],
+        },
+      ],
     },
   },
   android: {

@@ -7,6 +7,7 @@ import {
   type PremiumFeature,
   type SubscriptionTerm,
 } from '@/config/plans';
+import type { PaywallSource } from '@/core/analytics';
 import { usePremiumStore } from '@/stores/premium';
 
 /** Premium açık mı (6.8)? Geliştirmede Ayarlar → Geliştirici'deki anahtar önce gelir. */
@@ -31,9 +32,12 @@ export function useSubscriptionTerm(): SubscriptionTerm | null {
   return kind && at !== null ? { kind, at } : null;
 }
 
-/** Paywall'u açar; `feature` ekranın başlığında neden açıldığını söyler. */
-export function openPaywall(feature?: PremiumFeature) {
-  router.push({ pathname: '/paywall', params: feature ? { feature } : {} });
+/**
+ * Paywall'u açar. `source` nereden açıldığını analitiğe söyler (`paywall_shown`); `feature` ekranın
+ * başlığında neden açıldığını söyler.
+ */
+export function openPaywall(source: PaywallSource, feature?: PremiumFeature) {
+  router.push({ pathname: '/paywall', params: feature ? { source, feature } : { source } });
 }
 
 /**
@@ -43,9 +47,9 @@ export function openPaywall(feature?: PremiumFeature) {
 export function usePremiumGate() {
   const isPremium = useIsPremium();
   return useCallback(
-    (feature: PremiumFeature): boolean => {
+    (feature: PremiumFeature, source: PaywallSource): boolean => {
       if (isPremium) return true;
-      openPaywall(feature);
+      openPaywall(source, feature);
       return false;
     },
     [isPremium],

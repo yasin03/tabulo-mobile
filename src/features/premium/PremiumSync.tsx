@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { AppState } from 'react-native';
 
+import { linkAnalyticsToPurchases } from '@/lib/analytics';
 import {
   configurePurchases,
   fetchPremiumStatus,
@@ -16,6 +17,10 @@ export function PremiumSync() {
   useEffect(() => {
     if (!configurePurchases()) return;
     const { setStatus } = usePremiumStore.getState();
+    // RevenueCat yapılandırıldı: satın alma olayları PostHog'daki anonim kimlikle eşleşsin.
+    void linkAnalyticsToPurchases().catch((error: unknown) => {
+      if (__DEV__) console.warn('[analytics]', error);
+    });
 
     const refresh = () => {
       fetchPremiumStatus()

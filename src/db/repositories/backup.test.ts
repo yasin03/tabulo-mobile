@@ -134,4 +134,23 @@ describe('backupRepo', () => {
     expect(await createSeededTestDb().backupRepo.hasData()).toBe(false);
     expect(await (await populated()).backupRepo.hasData()).toBe(true);
   });
+
+  it('hasRecords: devir hareket sayılmaz', async () => {
+    const ctx = createSeededTestDb();
+    expect(await ctx.backupRepo.hasRecords()).toEqual({ contacts: false, entries: false });
+
+    const contactId = await ctx.contactsRepo.create(
+      { personType: 'individual', role: 'customer', name: 'Ayşe Demir' },
+      { amountMinor: 10_000, direction: 'receivable', date: DATE },
+    );
+    expect(await ctx.backupRepo.hasRecords()).toEqual({ contacts: true, entries: false });
+
+    await ctx.transactionsRepo.create({
+      movementType: 'credit_sale',
+      amountMinor: 5_000,
+      date: DATE,
+      contactId,
+    });
+    expect(await ctx.backupRepo.hasRecords()).toEqual({ contacts: true, entries: true });
+  });
 });

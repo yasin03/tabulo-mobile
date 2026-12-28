@@ -69,7 +69,7 @@ export default function TransactionsScreen() {
 
   /** Excel dışa aktarma (10.2): ekrandaki filtreler ve arama aynen uygulanır. */
   const exportFiltered = () => {
-    if (!requirePremium('export')) return;
+    if (!requirePremium('export', 'export_excel')) return;
     const filter = toSearchFilter(filters, search);
     const params: Record<string, string> = { source: 'transactions' };
     if (filter.from) params.from = filter.from;

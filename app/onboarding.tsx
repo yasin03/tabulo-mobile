@@ -24,6 +24,7 @@ import { businessProfileRepo } from '@/db';
 import { useMoney } from '@/lib/business';
 import { cn } from '@/lib/cn';
 import { errorMessage } from '@/lib/errors';
+import { track } from '@/lib/analytics';
 import { haptics } from '@/lib/haptics';
 import { resolveLanguage } from '@/lib/i18n';
 import { useColors } from '@/lib/theme';
@@ -167,6 +168,8 @@ function Setup({ onBack }: { onBack: () => void }) {
     setSaving(true);
     try {
       await save();
+      // `then` yalnızca "Yedekten geri yükle"den gelir (geri yüklemenin yapılıp yapılmadığı ayrıca bilinmez).
+      track('onboarding_completed', { language, chose_restore: !!then });
       haptics.success();
       router.replace('/');
       then?.();

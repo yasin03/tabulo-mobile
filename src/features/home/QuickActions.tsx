@@ -54,7 +54,7 @@ export function QuickActions() {
       icon: FileText,
       color: 'primary',
       onPress: () => {
-        if (requirePremium('whatsappStatement')) router.push('/export/statement');
+        if (requirePremium('whatsappStatement', 'export_pdf')) router.push('/export/statement');
       },
     },
   ];

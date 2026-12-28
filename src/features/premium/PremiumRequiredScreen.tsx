@@ -32,7 +32,7 @@ export function PremiumRequiredScreen({ title }: { title: string }) {
           ),
         }}
       />
-      <PremiumTeaser feature="export" />
+      <PremiumTeaser feature="export" source="deep_link" />
     </View>
   );
 }

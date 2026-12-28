@@ -23,6 +23,7 @@ import { ContactAvatar } from '@/features/contacts/ContactAvatar';
 import { PermissionBanner } from '@/features/notifications/PermissionBanner';
 import { useEnsureNotificationPermission } from '@/features/notifications/useNotificationPermission';
 import { errorMessage } from '@/lib/errors';
+import { track } from '@/lib/analytics';
 import { haptics } from '@/lib/haptics';
 import { useColors } from '@/lib/theme';
 import { useConfirmDiscard } from '@/lib/useConfirmDiscard';
@@ -61,8 +62,12 @@ export function ReminderForm(props: ReminderFormProps) {
 
   const save = async (output: ReminderFormOutput) => {
     try {
-      if (props.mode === 'new') await remindersRepo.create({ contactId: contact.id, ...output });
-      else await remindersRepo.update(props.reminderId, output);
+      if (props.mode === 'new') {
+        await remindersRepo.create({ contactId: contact.id, ...output });
+        track('reminder_created');
+      } else {
+        await remindersRepo.update(props.reminderId, output);
+      }
     } catch (error) {
       haptics.error();
       toast.show({ variant: 'danger', label: errorMessage(t, error) });

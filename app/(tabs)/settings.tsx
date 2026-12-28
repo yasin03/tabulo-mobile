@@ -4,6 +4,7 @@ import {
   BellRing,
   Building2,
   CalendarClock,
+  ChartNoAxesColumn,
   Coins,
   DatabaseZap,
   Crown,
@@ -39,6 +40,7 @@ import { PermissionBanner } from '@/features/notifications/PermissionBanner';
 import { useRestorePurchases } from '@/features/premium/useRestorePurchases';
 import { useAppLockToggle } from '@/features/security/useAppLockToggle';
 import { sampleDataRepo } from '@/db';
+import { applyAnalyticsConsent } from '@/lib/analytics';
 import { useBusinessProfile, useMoney } from '@/lib/business';
 import { useDates } from '@/lib/dates';
 import { resolveLanguage } from '@/lib/i18n';
@@ -85,6 +87,8 @@ export default function SettingsScreen() {
   const setLockTimeout = usePreferences((s) => s.setAppLockTimeout);
   const privacyScreen = usePreferences((s) => s.privacyScreen);
   const setPrivacyScreen = usePreferences((s) => s.setPrivacyScreen);
+  const analyticsEnabled = usePreferences((s) => s.analyticsEnabled);
+  const setAnalyticsEnabled = usePreferences((s) => s.setAnalyticsEnabled);
   const hapticsEnabled = usePreferences((s) => s.hapticsEnabled);
   const setHapticsEnabled = usePreferences((s) => s.setHapticsEnabled);
 
@@ -113,7 +117,7 @@ export default function SettingsScreen() {
                   })
                 : t('premium.statusActive')
           }
-          onPress={() => openPaywall()}
+          onPress={() => openPaywall('settings')}
         />
         {isPremium && isPurchasesAvailable() ? (
           <SettingsRow
@@ -236,6 +240,18 @@ export default function SettingsScreen() {
             hint={t('appLock.privacyScreenHint')}
             value={privacyScreen}
             onChange={setPrivacyScreen}
+          />
+          <SettingsSwitchRow
+            icon={ChartNoAxesColumn}
+            label={t('settings.usageData')}
+            hint={t('settings.usageDataHint')}
+            value={analyticsEnabled}
+            onChange={(value) => {
+              setAnalyticsEnabled(value);
+              void applyAnalyticsConsent(value).catch((error: unknown) => {
+                if (__DEV__) console.warn('[analytics]', error);
+              });
+            }}
           />
         </SettingsGroup>
         {appLock.enabled ? (

@@ -22,11 +22,13 @@ import {
   type TransactionFormOutput,
   type TransactionFormValues,
 } from '@/core/forms/transaction';
+import { countsAsEntry } from '@/core/analytics';
 import { MOVEMENT_RULES, type MovementType } from '@/core/ledger';
 import { transactionsRepo, type Attachment } from '@/db';
 import type { AttachmentInput } from '@/db/repositories';
 import { useMoney } from '@/lib/business';
 import { errorMessage } from '@/lib/errors';
+import { trackOnce } from '@/lib/analytics';
 import { haptics } from '@/lib/haptics';
 import { useColors } from '@/lib/theme';
 import { useConfirmDiscard } from '@/lib/useConfirmDiscard';
@@ -228,6 +230,9 @@ export function TransactionForm(props: TransactionFormProps) {
       return;
     }
 
+    if (isNew && countsAsEntry(output.movementType)) {
+      trackOnce('first_entry_added', { movement_type: output.movementType });
+    }
     if (output.accountId) setLastAccountId(output.accountId);
     discardDraft();
     haptics.success();
