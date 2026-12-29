@@ -10,7 +10,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   name: 'Tabulo',
   slug: 'tabulo',
   scheme: 'tabulo',
-  version: '1.1',
+  version: '1.2',
   orientation: 'portrait',
   userInterfaceStyle: 'automatic',
   backgroundColor: LIGHT_BACKGROUND,
