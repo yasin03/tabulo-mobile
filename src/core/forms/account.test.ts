@@ -90,7 +90,7 @@ describe('işletme profili form şeması', () => {
 
 describe('banka bilgisi ülkeye göre', () => {
   const bank = { ...EMPTY_ACCOUNT_FORM, type: 'bank' as const, name: 'Bank' };
-  const parse = (bankRef: 'iban' | 'gb' | 'us', iban: string) =>
+  const parse = (bankRef: 'iban' | 'gb' | 'us' | 'intl', iban: string) =>
     createAccountFormSchema({ language: 'en', bankRef }).safeParse({ ...bank, iban });
 
   it('İngiltere: IBAN doğrulanır, sort code + hesap no olduğu gibi saklanır', () => {
@@ -115,5 +115,21 @@ describe('banka bilgisi ülkeye göre', () => {
     expect(parse('iban', '20-00-00 12345678').error?.issues[0]?.message).toBe(
       'validation.ibanInvalid',
     );
+  });
+});
+
+describe('banka bilgisi: Euro bölgesi', () => {
+  const schema = createAccountFormSchema({ language: 'en', bankRef: 'intl' });
+  const parse = (iban: string) =>
+    schema.safeParse({ ...EMPTY_ACCOUNT_FORM, type: 'bank', name: 'Bank', iban });
+
+  it('IBAN doğrulanır, IBAN olmayan hesap no kabul edilir', () => {
+    const iban = parse('de89 3704 0044 0532 0130 00');
+    expect(iban.success && iban.data.iban).toBe('DE89370400440532013000');
+    expect(parse('DE00 3704 0044 0532 0130 00').error?.issues[0]?.message).toBe(
+      'validation.ibanInvalid',
+    );
+    const account = parse('Acct 123-456');
+    expect(account.success && account.data.iban).toBe('Acct 123-456');
   });
 });

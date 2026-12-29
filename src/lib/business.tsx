@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, type ReactNode } from 'react';
 
-import { DEFAULT_COUNTRY, isCountry, type Country } from '@/core/country';
+import { DEFAULT_COUNTRY, isCountry, phoneCountryOf, type Country } from '@/core/country';
 import { formatMoney, formatSignedMoney, type Currency } from '@/core/money';
 import { businessProfileRepo, type BusinessProfile } from '@/db';
 import { useLiveQuery } from '@/db/useLiveQuery';
@@ -40,7 +40,7 @@ export function useCountry(): Country {
 
 /**
  * Tutar biçimlendirme: işletmenin para birimi + uygulama dili (6.1). `country` ülke kuralları için;
- * `phoneCountry` "+" olmadan yazılan telefonun ülkesi (= işletme ülkesi).
+ * `phoneCountry` "+" olmadan yazılan telefonun ülkesi (= işletme ülkesi; Euro bölgesinde `null`).
  */
 export function useMoney() {
   const language = useLanguage();
@@ -52,7 +52,7 @@ export function useMoney() {
       language,
       currency,
       country,
-      phoneCountry: country,
+      phoneCountry: phoneCountryOf(country),
       format: (minor: number) => formatMoney(minor, { currency, language }),
       formatSigned: (minor: number) => formatSignedMoney(minor, { currency, language }),
     }),

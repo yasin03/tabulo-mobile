@@ -2,11 +2,14 @@
 // Dil yalnızca metni, para birimi yalnızca tutarı belirler; ülke şunları belirler:
 // vergi / kimlik alanları, il-ilçe listesi veya serbest adres, banka bilgisi (IBAN / sort code / routing),
 // "+" olmadan yazılan telefonun ülke kodu ve İngilizcede ABD / İngiltere metni ile tarih biçimi.
+// `EU` (Euro bölgesi): para birimi EUR; TR/GB/US dışındaki cihazlar da buraya düşer. IBAN, VAT / Vergi No, serbest adres,
+// telefon ülke koduyla (`+49…`) girilir; İngilizce metin en-GB.
 
 import type { Language } from './i18n';
 import type { Currency } from './money';
+import type { PhoneCountry } from './validation';
 
-export const COUNTRIES = ['TR', 'GB', 'US'] as const;
+export const COUNTRIES = ['TR', 'GB', 'US', 'EU'] as const;
 export type Country = (typeof COUNTRIES)[number];
 export const DEFAULT_COUNTRY: Country = 'TR';
 
@@ -15,7 +18,12 @@ export function isCountry(value: unknown): value is Country {
 }
 
 /** Ülkenin para birimi: onboarding'de ülke seçilince para birimi önerisi. */
-export const COUNTRY_CURRENCY: Record<Country, Currency> = { TR: 'TRY', GB: 'GBP', US: 'USD' };
+export const COUNTRY_CURRENCY: Record<Country, Currency> = {
+  TR: 'TRY',
+  GB: 'GBP',
+  US: 'USD',
+  EU: 'EUR',
+};
 
 function countryOfCurrency(currency: Currency): Country {
   switch (currency) {
@@ -23,24 +31,33 @@ function countryOfCurrency(currency: Currency): Country {
       return 'GB';
     case 'USD':
       return 'US';
+    case 'EUR':
+      return 'EU';
     default:
       return 'TR';
   }
 }
 
 /**
- * Cihaz bölge kodlarından (ör. ['GB', 'TR']) desteklenen ilk ülke; yoksa para biriminden.
- * Mağaza ülkesi okunamaz; cihaz bölgesi neredeyse her zaman onunla aynıdır.
+ * Cihazın bölgesi (ilk dolu bölge kodu): TR / GB / US ise o, başka bir ülkeyse `EU`;
+ * hiç bölge kodu yoksa para biriminden. Mağaza ülkesi okunamaz; cihaz bölgesi neredeyse her zaman
+ * onunla aynıdır.
  */
 export function pickCountry(
   regionCodes: readonly (string | null | undefined)[],
   currency: Currency,
 ): Country {
-  for (const code of regionCodes) {
-    const upper = code?.toUpperCase();
-    if (isCountry(upper)) return upper;
-  }
-  return countryOfCurrency(currency);
+  const region = regionCodes
+    .find((code) => !!code?.trim())
+    ?.trim()
+    .toUpperCase();
+  if (!region) return countryOfCurrency(currency);
+  return region !== 'EU' && isCountry(region) ? region : 'EU';
+}
+
+/** "+" olmadan yazılan telefonun ülkesi; `EU`'da yok (numara ülke koduyla girilir). */
+export function phoneCountryOf(country: Country): PhoneCountry | null {
+  return country === 'EU' ? null : country;
 }
 
 /**
@@ -56,7 +73,7 @@ export function usesTurkishRules(country: Country): boolean {
   return country === 'TR';
 }
 
-/** Ülkeye göre cari / işletme alan etiketlerinin çeviri anahtarları (her dilde üç ülkenin etiketi var). */
+/** Ülkeye göre cari / işletme alan etiketlerinin çeviri anahtarları (her dilde her ülkenin etiketi var). */
 export function regionFieldKeys(country: Country) {
   switch (country) {
     case 'GB':
@@ -72,6 +89,13 @@ export function regionFieldKeys(country: Country) {
         taxNumber: 'contactForm.taxNumberUS',
         city: 'contactForm.cityIntl',
         district: 'contactForm.districtUS',
+      } as const;
+    case 'EU':
+      return {
+        nationalId: 'contactForm.nationalIdEU',
+        taxNumber: 'contactForm.taxNumberEU',
+        city: 'contactForm.cityIntl',
+        district: 'contactForm.districtEU',
       } as const;
     default:
       return {

@@ -7,7 +7,7 @@ import { COUNTRIES, type Country } from '@/core/country';
 import { cn } from '@/lib/cn';
 import { useColors } from '@/lib/theme';
 
-const FLAGS: Record<Country, string> = { TR: '🇹🇷', GB: '🇬🇧', US: '🇺🇸' };
+const FLAGS: Record<Country, string> = { TR: '🇹🇷', GB: '🇬🇧', US: '🇺🇸', EU: '🇪🇺' };
 
 /** İşletme ülkesi seçimi (onboarding ve Ayarlar → Ülke). */
 export function CountryList({

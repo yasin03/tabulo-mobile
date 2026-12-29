@@ -195,7 +195,7 @@ export function BusinessForm({ initialValues, logoUri }: BusinessFormProps) {
               onChangeText={field.onChange}
               onBlur={field.onBlur}
               error={errorText(fieldState.error?.message)}
-              placeholder={callingCode(phoneCountry)}
+              placeholder={phoneCountry ? callingCode(phoneCountry) : '+'}
               keyboardType="phone-pad"
               autoComplete="tel"
               textContentType="telephoneNumber"

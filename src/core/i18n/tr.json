@@ -289,13 +289,16 @@
     "nationalId": "TC Kimlik No",
     "nationalIdGB": "UTR",
     "nationalIdUS": "Vergi kimlik no",
+    "nationalIdEU": "Vergi kimlik no",
     "taxNumber": "Vergi No",
     "taxNumberGB": "Şirket / VAT No",
     "taxNumberUS": "EIN",
+    "taxNumberEU": "VAT / Vergi No",
     "taxOffice": "Vergi Dairesi",
     "contactSection": "İletişim",
     "phone": "Telefon",
     "phoneHint": "Ülke kodu yazmazsanız {{code}} kabul edilir.",
+    "phoneHintIntl": "Ülke koduyla yazın, ör. +49 151 2345 6789.",
     "email": "E-posta",
     "addressSection": "Adres",
     "city": "İl",
@@ -303,6 +306,7 @@
     "cityIntl": "Şehir",
     "districtGB": "County / Bölge",
     "districtUS": "Eyalet",
+    "districtEU": "Bölge / Eyalet",
     "selectCity": "İl seçin",
     "selectDistrict": "İlçe seçin",
     "selectCityFirst": "Önce il seçin",
@@ -541,7 +545,8 @@
     "names": {
       "TRY": "Türk lirası",
       "GBP": "İngiliz sterlini",
-      "USD": "ABD doları"
+      "USD": "ABD doları",
+      "EUR": "Euro"
     },
     "current": "Şu anki",
     "apply": "Para birimini değiştir",
@@ -567,7 +572,8 @@
     "names": {
       "TR": "Türkiye",
       "GB": "Birleşik Krallık",
-      "US": "Amerika Birleşik Devletleri"
+      "US": "Amerika Birleşik Devletleri",
+      "EU": "Euro bölgesi"
     },
     "hint": "İşletmenizin ülkesi. Vergi ve kimlik alanları, adres (il/ilçe listesi veya serbest metin), banka bilgisi (IBAN, sort code, routing) ve ülke kodu olmadan yazılan telefonlar buna göre çalışır. Dil ve para biriminden bağımsızdır.",
     "onboardingHint": "Vergi, adres ve banka alanları buna göre.",
@@ -608,6 +614,7 @@
     "ibanHint": "İsteğe bağlı. Ekstrede gösterilebilir.",
     "bankRefGb": "Sort code ve hesap no / IBAN",
     "bankRefUs": "Routing ve hesap no",
+    "bankRefIntl": "IBAN veya hesap no",
     "bankRefHint": "İsteğe bağlı.",
     "openingBalance": "Açılış bakiyesi",
     "openingHint": "Uygulamayı kullanmaya başladığınızda hesapta bulunan tutar.",

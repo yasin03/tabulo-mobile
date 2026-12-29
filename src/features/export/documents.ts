@@ -3,7 +3,7 @@
 import type { TFunction } from 'i18next';
 
 import { formatDate, type DateRange } from '@/core/dates';
-import { regionFieldKeys, type Country } from '@/core/country';
+import { phoneCountryOf, regionFieldKeys, type Country } from '@/core/country';
 import type { Language } from '@/core/i18n';
 import { formatMoney, formatSignedMoney, type Currency } from '@/core/money';
 import {
@@ -73,7 +73,7 @@ function businessHeader(
   logoDataUri: string | null,
 ): BusinessHeader {
   const ids = identityLabels(ctx);
-  const { country } = ctx;
+  const country = phoneCountryOf(ctx.country);
   return {
     name: profile.name,
     logoDataUri,
@@ -131,7 +131,7 @@ export function statementHtml(input: StatementInput, ctx: FormatContext): string
   const statement = buildStatement(input.transactions, input.range);
   const period = statementPeriod(input.transactions, input.range, ctx.today);
   const ids = identityLabels(ctx);
-  const { country } = ctx;
+  const country = phoneCountryOf(ctx.country);
 
   const balanceCell = (minor: number) => ({
     text: statementBalanceText(minor, ctx),

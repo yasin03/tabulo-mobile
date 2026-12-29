@@ -68,8 +68,9 @@ export function formatIban(value: string): string {
  * - `iban`: Türkiye → yalnızca IBAN (mod-97).
  * - `gb`: İngiltere → sort code + hesap no veya IBAN (IBAN'a benziyorsa doğrulanır).
  * - `us`: ABD → routing + hesap no (serbest metin).
+ * - `intl`: Euro bölgesi → IBAN veya hesap no (IBAN'a benziyorsa doğrulanır; IBAN'sız ülkeler de girebilir).
  */
-export type BankRefKind = 'iban' | 'gb' | 'us';
+export type BankRefKind = 'iban' | 'gb' | 'us' | 'intl';
 
 export const BANK_REF_MAX_LENGTH = 42;
 
@@ -79,9 +80,16 @@ export function bankRefKind(country: Country): BankRefKind {
       return 'gb';
     case 'US':
       return 'us';
+    case 'EU':
+      return 'intl';
     default:
       return 'iban';
   }
+}
+
+/** Serbest metnin yanında IBAN da kabul eden türler (IBAN'a benziyorsa doğrulanır). */
+function acceptsIban(kind: BankRefKind): boolean {
+  return kind === 'gb' || kind === 'intl';
 }
 
 /** Ülke kodu + 2 kontrol hanesiyle başlıyor mu (ör. `GB29 NWBK…`)? */
@@ -94,7 +102,7 @@ export function bankRefIssue(
   value: string,
   kind: BankRefKind,
 ): 'validation.ibanInvalid' | 'validation.bankRefInvalid' | null {
-  if (kind === 'iban' || (kind === 'gb' && looksLikeIban(value))) {
+  if (kind === 'iban' || (acceptsIban(kind) && looksLikeIban(value))) {
     return isValidIban(value) ? null : 'validation.ibanInvalid';
   }
   return /^[A-Za-z0-9][A-Za-z0-9 -]*$/.test(value.trim()) ? null : 'validation.bankRefInvalid';
@@ -102,7 +110,7 @@ export function bankRefIssue(
 
 /** Kaydedilecek biçim: IBAN boşluksuz büyük harf; sort code / routing yazıldığı gibi (fazla boşluk tek). */
 export function normalizeBankRef(value: string, kind: BankRefKind): string {
-  if (kind === 'iban' || (kind === 'gb' && looksLikeIban(value))) return normalizeIban(value);
+  if (kind === 'iban' || (acceptsIban(kind) && looksLikeIban(value))) return normalizeIban(value);
   return value.trim().replace(/\s+/g, ' ');
 }
 
@@ -135,7 +143,7 @@ export function callingCode(country: PhoneCountry): string {
  * - `+` veya `00` ile başlıyorsa uluslararası numara kabul edilir (8–15 hane).
  * - Aksi halde varsayılan ülkenin ulusal numarası olarak yorumlanır.
  */
-export function normalizePhone(input: string, defaultCountry: PhoneCountry): string | null {
+export function normalizePhone(input: string, defaultCountry: PhoneCountry | null): string | null {
   const trimmed = input.trim();
   if (!/^[+0-9\s().-]+$/.test(trimmed)) return null;
   const hasPlus = trimmed.startsWith('+');
@@ -148,6 +156,8 @@ export function normalizePhone(input: string, defaultCountry: PhoneCountry): str
     return `+${international}`;
   }
 
+  // Varsayılan ülke yoksa (Euro bölgesi) numara ülke koduyla yazılmalı.
+  if (!defaultCountry) return null;
   const rule = COUNTRY_RULES[defaultCountry];
   let national = digits;
   if (rule.trunkPrefix && national.length === rule.nationalLength + rule.trunkPrefix.length) {
@@ -162,7 +172,8 @@ export function normalizePhone(input: string, defaultCountry: PhoneCountry): str
  * Kayıtlı E.164 numarayı okunur gösterir. Numara varsayılan ülkedense ulusal biçimde:
  * TR `0532 000 00 00`, GB `07700 900000`, US `(201) 555-0123`; değilse `+` ile olduğu gibi.
  */
-export function formatPhone(e164: string, defaultCountry: PhoneCountry): string {
+export function formatPhone(e164: string, defaultCountry: PhoneCountry | null): string {
+  if (!defaultCountry) return e164;
   const rule = COUNTRY_RULES[defaultCountry];
   const prefix = `+${rule.callingCode}`;
   const national = e164.startsWith(prefix) ? e164.slice(prefix.length) : null;

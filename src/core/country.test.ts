@@ -1,6 +1,7 @@
 import {
   COUNTRIES,
   legacyCountry,
+  phoneCountryOf,
   pickCountry,
   regionFieldKeys,
   usesTurkishRules,
@@ -10,16 +11,22 @@ import enUS from './i18n/en-US.json';
 import tr from './i18n/tr.json';
 
 describe('pickCountry', () => {
-  it('desteklenen ilk cihaz bölgesini seçer', () => {
-    expect(pickCountry(['DE', 'gb', 'TR'], 'TRY')).toBe('GB');
+  it('cihazın bölgesi (ilk dolu bölge kodu) belirler', () => {
+    expect(pickCountry(['gb', 'TR'], 'TRY')).toBe('GB');
     expect(pickCountry(['US'], 'TRY')).toBe('US');
-    expect(pickCountry(['TR'], 'GBP')).toBe('TR');
+    expect(pickCountry([null, 'TR'], 'GBP')).toBe('TR');
   });
 
-  it('bölge yoksa veya desteklenmiyorsa para biriminden', () => {
-    expect(pickCountry([null, 'DE'], 'GBP')).toBe('GB');
+  it('desteklenmeyen bölge Euro bölgesine, para biriminden bağımsız', () => {
+    expect(pickCountry(['DE', 'TR'], 'EUR')).toBe('EU');
+    expect(pickCountry(['CH'], 'TRY')).toBe('EU');
+  });
+
+  it('bölge kodu yoksa para biriminden', () => {
     expect(pickCountry([], 'USD')).toBe('US');
-    expect(pickCountry([undefined], 'TRY')).toBe('TR');
+    expect(pickCountry([undefined, ''], 'GBP')).toBe('GB');
+    expect(pickCountry([null], 'EUR')).toBe('EU');
+    expect(pickCountry([null], 'TRY')).toBe('TR');
   });
 });
 
@@ -34,6 +41,11 @@ describe('legacyCountry (ülke ayarından önceki davranış)', () => {
 });
 
 describe('ülke kuralları', () => {
+  it('Euro bölgesinde telefon için varsayılan ülke yok', () => {
+    expect(phoneCountryOf('EU')).toBeNull();
+    expect(phoneCountryOf('GB')).toBe('GB');
+  });
+
   it('Türkiye kuralları yalnızca TR', () => {
     expect(COUNTRIES.filter(usesTurkishRules)).toEqual(['TR']);
   });

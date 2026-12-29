@@ -62,7 +62,8 @@ export interface ContactFormOutput {
 export interface ContactSchemaOptions {
   language: Language;
   /** Telefon ulusal biçimde yazılırsa varsayılan ülke kodu. */
-  phoneCountry: PhoneCountry;
+  /** `null`: varsayılan ülke yok, numara ülke koduyla yazılır (Euro bölgesi). */
+  phoneCountry: PhoneCountry | null;
   /** TC Kimlik No / Vergi No doğrulaması yalnızca Türkiye ayarında (6.2). */
   turkishRules: boolean;
   /** Açılış bakiyesi bölümü yalnızca yeni caride gösterilir. */

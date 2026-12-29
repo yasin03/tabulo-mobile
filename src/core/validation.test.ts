@@ -143,15 +143,28 @@ describe('IBAN', () => {
 });
 
 describe('banka bilgisi türü', () => {
-  it('işletme ülkesine göre: Türkiye IBAN, İngiltere gb, ABD us', () => {
+  it('işletme ülkesine göre: Türkiye IBAN, İngiltere gb, ABD us, Euro bölgesi intl', () => {
     expect(bankRefKind('TR')).toBe('iban');
     expect(bankRefKind('GB')).toBe('gb');
     expect(bankRefKind('US')).toBe('us');
+    expect(bankRefKind('EU')).toBe('intl');
   });
 
   it('gösterim: IBAN gruplanır, sort code / routing olduğu gibi', () => {
     expect(formatBankRef('GB29NWBK60161331926819')).toBe('GB29 NWBK 6016 1331 9268 19');
     expect(formatBankRef('20-00-00 12345678')).toBe('20-00-00 12345678');
     expect(formatBankRef('021000021 123456789')).toBe('021000021 123456789');
+  });
+});
+
+describe('varsayılan ülkesiz telefon (Euro bölgesi)', () => {
+  it('yalnızca ülke koduyla yazılan numara geçerli', () => {
+    expect(normalizePhone('+49 151 2345 6789', null)).toBe('+4915123456789');
+    expect(normalizePhone('0049 151 2345 6789', null)).toBe('+4915123456789');
+    expect(normalizePhone('0151 2345 6789', null)).toBeNull();
+  });
+
+  it('gösterimde olduğu gibi', () => {
+    expect(formatPhone('+4915123456789', null)).toBe('+4915123456789');
   });
 });

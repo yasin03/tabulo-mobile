@@ -26,7 +26,8 @@ const emailSchema = z.email();
 const orNull = (value: string) => value.trim() || null;
 
 export function createBusinessFormSchema(options: {
-  phoneCountry: PhoneCountry;
+  /** `null`: varsayılan ülke yok, numara ülke koduyla yazılır (Euro bölgesi). */
+  phoneCountry: PhoneCountry | null;
   /** Vergi No doğrulaması yalnızca Türkiye ayarında (6.2 ile aynı). */
   turkishRules: boolean;
 }) {

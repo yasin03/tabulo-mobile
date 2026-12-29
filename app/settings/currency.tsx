@@ -1,7 +1,7 @@
-import { router, Stack } from 'expo-router';
+import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { Button, Spinner, useToast } from 'heroui-native';
 import { Check, RefreshCw, TriangleAlert } from 'lucide-react-native';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -17,7 +17,7 @@ import {
   RATE_SCALE,
   type ExchangeRate,
 } from '@/core/exchange';
-import { CURRENCIES, formatLocale, formatMoney, type Currency } from '@/core/money';
+import { CURRENCIES, formatLocale, formatMoney, isCurrency, type Currency } from '@/core/money';
 import { businessProfileRepo } from '@/db';
 import { useLiveQuery } from '@/db/useLiveQuery';
 import { useMoney } from '@/lib/business';
@@ -28,7 +28,7 @@ import { useColors } from '@/lib/theme';
 import { fetchExchangeRate } from '@/platform/exchangeRates';
 
 /** Kurun gösterim yönü: güçlü para birimi solda (`1 USD = 49,553 TRY`, `1 GBP = 1,33 USD`). */
-const STRENGTH: Record<Currency, number> = { GBP: 3, USD: 2, TRY: 1 };
+const STRENGTH: Record<Currency, number> = { GBP: 4, EUR: 3, USD: 2, TRY: 1 };
 function rateDirection(a: Currency, b: Currency): Pick<ExchangeRate, 'base' | 'quote'> {
   return STRENGTH[a] >= STRENGTH[b] ? { base: a, quote: b } : { base: b, quote: a };
 }
@@ -41,6 +41,7 @@ const needsConversionQuery = () => businessProfileRepo.needsConversion();
 /**
  * Para birimi (7.11). Kayıtlı tutar varsa hepsi değişim gününün TEK kuruyla dönüştürülür
  * (kullanıcı kararı, Faz 4); kur internetten gelir, kullanıcı düzeltebilir.
+ * `?target=EUR`: hedef para birimi seçili açılır (ülke Euro bölgesine alınınca).
  */
 export default function CurrencyScreen() {
   const { t } = useTranslation();
@@ -50,7 +51,10 @@ export default function CurrencyScreen() {
   const { currency: current, language, country } = useMoney();
   const { data: needsConversion } = useLiveQuery(needsConversionQuery);
 
-  const [target, setTarget] = useState<Currency>(current);
+  const params = useLocalSearchParams<{ target?: string }>();
+  const [target, setTarget] = useState<Currency>(
+    isCurrency(params.target) ? params.target : current,
+  );
   const [rateText, setRateText] = useState('');
   const [rateDate, setRateDate] = useState<string | null>(null);
   const [fetchState, setFetchState] = useState<'idle' | 'loading' | 'failed'>('idle');
@@ -78,6 +82,14 @@ export default function CurrencyScreen() {
       setFetchState('failed');
     }
   };
+
+  // Hedef parametreyle geldiyse ve tutarlı kayıt varsa kur bir kez kendiliğinden getirilir.
+  const autoLoaded = useRef(false);
+  useEffect(() => {
+    if (autoLoaded.current || needsConversion !== true || target === current) return;
+    autoLoaded.current = true;
+    void loadRate(target);
+  });
 
   const select = (next: Currency) => {
     if (next === target) return;

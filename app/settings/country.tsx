@@ -8,7 +8,7 @@ import { AppText } from '@/components/ui/AppText';
 import type { Country } from '@/core/country';
 import { businessProfileRepo } from '@/db';
 import { CountryList } from '@/features/settings/CountryList';
-import { useCountry } from '@/lib/business';
+import { useCountry, useMoney } from '@/lib/business';
 import { errorMessage } from '@/lib/errors';
 import { haptics } from '@/lib/haptics';
 
@@ -21,6 +21,7 @@ export default function CountryScreen() {
   const { toast } = useToast();
   const insets = useSafeAreaInsets();
   const current = useCountry();
+  const { currency } = useMoney();
 
   const select = async (country: Country) => {
     if (country === current) {
@@ -31,6 +32,15 @@ export default function CountryScreen() {
       await businessProfileRepo.setCountry(country);
       haptics.success();
       toast.show({ variant: 'success', label: t('country.saved') });
+      // Euro bölgesi her zaman euro: kayıtlı tutar yoksa hemen, varsa kurla dönüştürmek için
+      // para birimi ekranı EUR seçili açılır (Faz 4 kuralı: tutarlar tek kurla çevrilir).
+      if (country === 'EU' && currency !== 'EUR') {
+        if (await businessProfileRepo.needsConversion()) {
+          router.replace('/settings/currency?target=EUR');
+          return;
+        }
+        await businessProfileRepo.changeCurrency('EUR', null);
+      }
       router.back();
     } catch (error) {
       haptics.error();

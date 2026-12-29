@@ -136,6 +136,11 @@ describe('formatMoney', () => {
     expect(formatMoney(150000, { currency: 'TRY', language: 'en' })).toBe('₺1,500.00');
   });
 
+  it('euro: Türkçede simge sonda, İngilizcede başta', () => {
+    expect(formatMoney(150055, { currency: 'EUR', language: 'tr' })).toBe(`1.500,55${NB}€`);
+    expect(formatMoney(150055, { currency: 'EUR', language: 'en' })).toBe('€1,500.55');
+  });
+
   it('negatif tutarın mutlak değerini biçimler', () => {
     expect(formatMoney(-64000, { currency: 'TRY', language: 'tr' })).toBe(`640,00${NB}₺`);
   });
@@ -181,9 +186,10 @@ describe('formatAmountForInput', () => {
 
 describe('pickCurrency', () => {
   it('desteklenen ilk para birimini seçer, yoksa TRY', () => {
-    expect(pickCurrency(['EUR', 'gbp'])).toBe('GBP');
+    expect(pickCurrency(['CHF', 'gbp'])).toBe('GBP');
     expect(pickCurrency([null, 'USD'])).toBe('USD');
-    expect(pickCurrency(['EUR'])).toBe('TRY');
+    expect(pickCurrency(['eur'])).toBe('EUR');
+    expect(pickCurrency(['CHF'])).toBe('TRY');
     expect(pickCurrency([])).toBe('TRY');
   });
 });

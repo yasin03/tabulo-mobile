@@ -262,7 +262,9 @@ export function ContactForm({ mode, contactId, initialValues }: ContactFormProps
               />
               {fieldState.error ? null : (
                 <Description>
-                  {t('contactForm.phoneHint', { code: callingCode(phoneCountry) })}
+                  {phoneCountry
+                    ? t('contactForm.phoneHint', { code: callingCode(phoneCountry) })
+                    : t('contactForm.phoneHintIntl')}
                 </Description>
               )}
             </View>

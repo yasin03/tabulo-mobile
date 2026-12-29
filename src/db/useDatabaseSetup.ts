@@ -32,7 +32,10 @@ export function useDatabaseSetup(): DatabaseSetupState {
     Promise.resolve()
       .then(() => {
         const language = resolveLanguage();
-        seedDatabase(db, { language, currency: deviceCurrency(), country: deviceCountry() });
+        const country = deviceCountry();
+        // Euro bölgesi (TR/GB/US dışı cihazlar dahil) euro ile başlar.
+        const currency = country === 'EU' ? 'EUR' : deviceCurrency();
+        seedDatabase(db, { language, currency, country });
         // Ülkesi olmayan eski kurulum bir kez türetilir; İngilizce metnin ABD / İngiltere sürümü
         // işletme ülkesinden (ilk ekran çizilmeden).
         syncTranslationCountry(ensureProfileCountry(db, language));

@@ -159,7 +159,8 @@ function Setup({ onBack }: { onBack: () => void }) {
   const [currencyTouched, setCurrencyTouched] = useState(false);
   const chooseCountry = (next: Country) => {
     setCountry(next);
-    if (!currencyTouched) setCurrency(COUNTRY_CURRENCY[next]);
+    // Euro bölgesi her zaman euro; diğerlerinde para birimi elle seçilmediyse öneri.
+    if (next === 'EU' || !currencyTouched) setCurrency(COUNTRY_CURRENCY[next]);
   };
   const chooseCurrency = (next: Currency) => {
     setCurrency(next);

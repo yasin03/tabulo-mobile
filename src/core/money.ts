@@ -4,7 +4,7 @@
 import type { Country } from './country';
 import { translationLocale, type Language } from './i18n';
 
-export const CURRENCIES = ['TRY', 'GBP', 'USD'] as const;
+export const CURRENCIES = ['TRY', 'GBP', 'USD', 'EUR'] as const;
 export type Currency = (typeof CURRENCIES)[number];
 export const DEFAULT_CURRENCY: Currency = 'TRY';
 
@@ -96,7 +96,12 @@ export interface MoneyFormatOptions {
   language: Language;
 }
 
-export const CURRENCY_SYMBOLS: Record<Currency, string> = { TRY: '₺', GBP: '£', USD: '$' };
+export const CURRENCY_SYMBOLS: Record<Currency, string> = {
+  TRY: '₺',
+  GBP: '£',
+  USD: '$',
+  EUR: '€',
+};
 
 /** Tarih / saat / hafta başı yereli: tr-TR; İngilizcede işletme ülkesine göre en-US veya en-GB. */
 export function formatLocale(language: Language, country: Country): string {

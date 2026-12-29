@@ -46,6 +46,11 @@ const BANK_REF_TEXT = {
     hint: 'accounts.bankRefHint',
     placeholder: '021000021 123456789',
   },
+  intl: {
+    label: 'accounts.bankRefIntl',
+    hint: 'accounts.bankRefHint',
+    placeholder: 'DE89 3704 0044 0532 0130 00',
+  },
 } as const satisfies Record<BankRefKind, { label: string; hint: string; placeholder: string }>;
 
 /** Hesap ekle / düzenle (7.11): Kasa / Banka, ad, banka adı, IBAN, açılış bakiyesi. */

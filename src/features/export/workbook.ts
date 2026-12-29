@@ -8,7 +8,7 @@ import type tr from '@/core/i18n/tr.json';
 import { daysBetween } from '@/core/dates';
 import { balanceState } from '@/core/ledger';
 import { summarizeMovements, type CategorySum } from '@/core/summary';
-import { regionFieldKeys } from '@/core/country';
+import { phoneCountryOf, regionFieldKeys } from '@/core/country';
 import { formatPhone } from '@/core/validation';
 import type { ContactWithBalance, TransactionListItem } from '@/db/repositories';
 
@@ -113,8 +113,8 @@ function transactionsSheet(input: WorkbookInput, ctx: FormatContext) {
 
 function contactsSheet(input: WorkbookInput, ctx: FormatContext) {
   const { t } = ctx;
-  const { country } = ctx;
-  const keys = regionFieldKeys(country);
+  const keys = regionFieldKeys(ctx.country);
+  const country = phoneCountryOf(ctx.country);
   const col = (key: keyof Resources['export']['excel']['contactColumns']) =>
     t(`export.excel.contactColumns.${key}`);
   const withId = input.includeNationalId;

@@ -289,13 +289,16 @@
     "nationalId": "Turkish ID No",
     "nationalIdGB": "UTR",
     "nationalIdUS": "Tax ID",
+    "nationalIdEU": "Tax ID",
     "taxNumber": "Tax No",
     "taxNumberGB": "Company / VAT No",
     "taxNumberUS": "EIN",
+    "taxNumberEU": "VAT / Tax No",
     "taxOffice": "Tax office",
     "contactSection": "Contact details",
     "phone": "Phone",
     "phoneHint": "Without a country code, {{code}} is assumed.",
+    "phoneHintIntl": "Include the country code, e.g. +49 151 2345 6789.",
     "email": "Email",
     "addressSection": "Address",
     "city": "Province",
@@ -303,6 +306,7 @@
     "cityIntl": "City",
     "districtGB": "County",
     "districtUS": "State",
+    "districtEU": "Region / State",
     "selectCity": "Select province",
     "selectDistrict": "Select district",
     "selectCityFirst": "Select a province first",
@@ -541,7 +545,8 @@
     "names": {
       "TRY": "Turkish lira",
       "GBP": "British pound",
-      "USD": "US dollar"
+      "USD": "US dollar",
+      "EUR": "Euro"
     },
     "current": "Current",
     "apply": "Change currency",
@@ -567,7 +572,8 @@
     "names": {
       "TR": "Türkiye",
       "GB": "United Kingdom",
-      "US": "United States"
+      "US": "United States",
+      "EU": "Eurozone"
     },
     "hint": "Your business's country. Tax and ID fields, the address format, bank details (IBAN, sort code, routing number) and phone numbers typed without a country code follow it. It's separate from language and currency.",
     "onboardingHint": "Sets the tax, address and bank fields.",
@@ -608,6 +614,7 @@
     "ibanHint": "Optional. Can be shown on statements.",
     "bankRefGb": "Sort code & account no / IBAN",
     "bankRefUs": "Routing & account no",
+    "bankRefIntl": "IBAN or account no",
     "bankRefHint": "Optional.",
     "openingBalance": "Opening balance",
     "openingHint": "The amount in this account when you start using the app.",
