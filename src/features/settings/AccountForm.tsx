@@ -15,6 +15,7 @@ import {
   type AccountFormOutput,
   type AccountFormValues,
 } from '@/core/forms/account';
+import { BANK_REF_MAX_LENGTH, bankRefKind, type BankRefKind } from '@/core/validation';
 import { accountsRepo } from '@/db';
 import { useMoney } from '@/lib/business';
 import { errorMessage } from '@/lib/errors';
@@ -28,14 +29,34 @@ type AccountFormProps =
   | { mode: 'new'; initialValues: AccountFormValues; accountId?: undefined; isActive?: undefined }
   | { mode: 'edit'; initialValues: AccountFormValues; accountId: string; isActive: boolean };
 
+/** Banka bilgisi alanı ülkeye göre: TR IBAN, İngiltere sort code / IBAN, ABD routing + hesap no. */
+const BANK_REF_TEXT = {
+  iban: {
+    label: 'accounts.iban',
+    hint: 'accounts.ibanHint',
+    placeholder: 'TR00 0000 0000 0000 0000 0000 00',
+  },
+  gb: {
+    label: 'accounts.bankRefGb',
+    hint: 'accounts.bankRefHint',
+    placeholder: '20-00-00 12345678',
+  },
+  us: {
+    label: 'accounts.bankRefUs',
+    hint: 'accounts.bankRefHint',
+    placeholder: '021000021 123456789',
+  },
+} as const satisfies Record<BankRefKind, { label: string; hint: string; placeholder: string }>;
+
 /** Hesap ekle / düzenle (7.11): Kasa / Banka, ad, banka adı, IBAN, açılış bakiyesi. */
 export function AccountForm({ mode, initialValues, accountId, isActive }: AccountFormProps) {
   const { t } = useTranslation();
   const { toast } = useToast();
-  const { language, currency } = useMoney();
+  const { language, currency, country } = useMoney();
   const ensureCanAdd = useAccountLimit();
 
-  const schema = useMemo(() => createAccountFormSchema({ language }), [language]);
+  const bankRef = bankRefKind(country);
+  const schema = useMemo(() => createAccountFormSchema({ language, bankRef }), [language, bankRef]);
   const {
     control,
     handleSubmit,
@@ -142,22 +163,22 @@ export function AccountForm({ mode, initialValues, accountId, isActive }: Accoun
                     field.ref(node);
                     ibanRef.current = node;
                   }}
-                  label={t('accounts.iban')}
+                  label={t(BANK_REF_TEXT[bankRef].label)}
                   value={field.value}
                   onChangeText={field.onChange}
                   onBlur={field.onBlur}
                   error={errorText(fieldState.error?.message)}
-                  placeholder={language === 'tr' ? 'TR00 0000 0000 0000 0000 0000 00' : undefined}
+                  placeholder={BANK_REF_TEXT[bankRef].placeholder}
                   autoCapitalize="characters"
                   autoCorrect={false}
-                  maxLength={42}
+                  maxLength={BANK_REF_MAX_LENGTH}
                   returnKeyType="next"
                   submitBehavior="submit"
                   onSubmitEditing={() => openingRef.current?.focus()}
                 />
                 {fieldState.error ? null : (
                   <AppText className="text-[12px] leading-[17px] text-muted">
-                    {t('accounts.ibanHint')}
+                    {t(BANK_REF_TEXT[bankRef].hint)}
                   </AppText>
                 )}
               </View>

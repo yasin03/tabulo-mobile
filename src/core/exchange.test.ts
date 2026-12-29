@@ -73,7 +73,7 @@ describe('parseRate / formatRate', () => {
     expect(formatRateForInput(49_553_000, 'tr')).toBe('49,553');
     expect(formatRateForInput(49_553_000, 'en')).toBe('49.553');
     expect(formatRateForInput(2_000_000, 'tr')).toBe('2');
-    expect(formatRate(49_553_000, 'tr', 'TRY')).toBe('49,553');
-    expect(formatRate(1_300_000, 'en', 'GBP')).toBe('1.30');
+    expect(formatRate(49_553_000, 'tr')).toBe('49,553');
+    expect(formatRate(1_300_000, 'en')).toBe('1.30');
   });
 });

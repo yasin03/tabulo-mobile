@@ -14,7 +14,7 @@ import type { FormatContext } from './documents';
 /** Belgeler uygulama dili + işletme para birimiyle biçimlenir. */
 export function useFormatContext(): FormatContext {
   const { t } = useTranslation();
-  const { language, currency } = useMoney();
+  const { language, currency, country } = useMoney();
   const { locale } = useDates();
   const today = useToday();
   return useMemo(
@@ -22,12 +22,13 @@ export function useFormatContext(): FormatContext {
       t,
       language,
       currency,
+      country,
       locale,
       today,
       // expo-print Android'de JavaScript çalıştırmaz; orada Chromium'un baskı kuralları yeterli.
       pdfPagination: Platform.OS === 'ios' ? ('script' as const) : ('css' as const),
     }),
-    [t, language, currency, locale, today],
+    [t, language, currency, country, locale, today],
   );
 }
 

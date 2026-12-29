@@ -8,7 +8,8 @@ import type tr from '@/core/i18n/tr.json';
 import { daysBetween } from '@/core/dates';
 import { balanceState } from '@/core/ledger';
 import { summarizeMovements, type CategorySum } from '@/core/summary';
-import { defaultPhoneCountry, formatPhone } from '@/core/validation';
+import { regionFieldKeys } from '@/core/country';
+import { formatPhone } from '@/core/validation';
 import type { ContactWithBalance, TransactionListItem } from '@/db/repositories';
 
 import type { FormatContext } from './documents';
@@ -112,8 +113,8 @@ function transactionsSheet(input: WorkbookInput, ctx: FormatContext) {
 
 function contactsSheet(input: WorkbookInput, ctx: FormatContext) {
   const { t } = ctx;
-  const intl = ctx.language !== 'tr';
-  const country = defaultPhoneCountry(ctx.currency);
+  const { country } = ctx;
+  const keys = regionFieldKeys(country);
   const col = (key: keyof Resources['export']['excel']['contactColumns']) =>
     t(`export.excel.contactColumns.${key}`);
   const withId = input.includeNationalId;
@@ -122,11 +123,11 @@ function contactsSheet(input: WorkbookInput, ctx: FormatContext) {
     col('name'),
     col('personType'),
     col('role'),
-    ...(withId ? [t(intl ? 'contactForm.nationalIdIntl' : 'contactForm.nationalId')] : []),
-    t(intl ? 'contactForm.taxNumberIntl' : 'contactForm.taxNumber'),
+    ...(withId ? [t(keys.nationalId)] : []),
+    t(keys.taxNumber),
     t('contactForm.taxOffice'),
-    t(intl ? 'contactForm.cityIntl' : 'contactForm.city'),
-    t(intl ? 'contactForm.districtIntl' : 'contactForm.district'),
+    t(keys.city),
+    t(keys.district),
     t('contactForm.address'),
     t('contactForm.phone'),
     t('contactForm.email'),

@@ -1,6 +1,6 @@
 // Doğrulamalar (PROMPT.md 6.2, 6.3). Boş bırakılabilen alanlarda "boş mu?" kontrolünü çağıran yapar.
 
-import type { Currency } from './money';
+import type { Country } from './country';
 
 // ---------- TC Kimlik No ----------
 
@@ -61,6 +61,56 @@ export function formatIban(value: string): string {
   return normalizeIban(value).replace(/(.{4})(?=.)/g, '$1 ');
 }
 
+// ---------- Banka hesabı bilgisi ----------
+
+/**
+ * Banka hesabındaki bilgi alanının (`accounts.iban`) türü, işletme ülkesine göre:
+ * - `iban`: Türkiye → yalnızca IBAN (mod-97).
+ * - `gb`: İngiltere → sort code + hesap no veya IBAN (IBAN'a benziyorsa doğrulanır).
+ * - `us`: ABD → routing + hesap no (serbest metin).
+ */
+export type BankRefKind = 'iban' | 'gb' | 'us';
+
+export const BANK_REF_MAX_LENGTH = 42;
+
+export function bankRefKind(country: Country): BankRefKind {
+  switch (country) {
+    case 'GB':
+      return 'gb';
+    case 'US':
+      return 'us';
+    default:
+      return 'iban';
+  }
+}
+
+/** Ülke kodu + 2 kontrol hanesiyle başlıyor mu (ör. `GB29 NWBK…`)? */
+function looksLikeIban(value: string): boolean {
+  return /^[A-Z]{2}[0-9]{2}/.test(normalizeIban(value));
+}
+
+/** Boş olmayan banka bilgisini doğrular; geçerliyse `null`, değilse çeviri anahtarı. */
+export function bankRefIssue(
+  value: string,
+  kind: BankRefKind,
+): 'validation.ibanInvalid' | 'validation.bankRefInvalid' | null {
+  if (kind === 'iban' || (kind === 'gb' && looksLikeIban(value))) {
+    return isValidIban(value) ? null : 'validation.ibanInvalid';
+  }
+  return /^[A-Za-z0-9][A-Za-z0-9 -]*$/.test(value.trim()) ? null : 'validation.bankRefInvalid';
+}
+
+/** Kaydedilecek biçim: IBAN boşluksuz büyük harf; sort code / routing yazıldığı gibi (fazla boşluk tek). */
+export function normalizeBankRef(value: string, kind: BankRefKind): string {
+  if (kind === 'iban' || (kind === 'gb' && looksLikeIban(value))) return normalizeIban(value);
+  return value.trim().replace(/\s+/g, ' ');
+}
+
+/** Gösterim: geçerli IBAN 4'lü gruplarla, diğerleri (sort code, routing) olduğu gibi. */
+export function formatBankRef(value: string): string {
+  return isValidIban(value) ? formatIban(value) : value;
+}
+
 // ---------- Telefon ----------
 
 export const PHONE_COUNTRIES = ['TR', 'GB', 'US'] as const;
@@ -78,18 +128,6 @@ const COUNTRY_RULES: Record<
 /** Ülke telefon kodu: `TR` → `+90`. */
 export function callingCode(country: PhoneCountry): string {
   return `+${COUNTRY_RULES[country].callingCode}`;
-}
-
-/** Varsayılan telefon ülkesi işletme para birimine göre (6.2). */
-export function defaultPhoneCountry(currency: Currency): PhoneCountry {
-  switch (currency) {
-    case 'GBP':
-      return 'GB';
-    case 'USD':
-      return 'US';
-    default:
-      return 'TR';
-  }
 }
 
 /**

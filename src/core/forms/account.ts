@@ -6,7 +6,7 @@ import { ACCOUNT_TYPES } from '@/db/schema';
 
 import type { Language } from '../i18n';
 import { formatAmountForInput, parseAmount } from '../money';
-import { isValidIban, normalizeIban } from '../validation';
+import { bankRefIssue, normalizeBankRef, type BankRefKind } from '../validation';
 
 export const ACCOUNT_NAME_MAX_LENGTH = 60;
 
@@ -37,7 +37,9 @@ export const EMPTY_ACCOUNT_FORM: AccountFormValues = {
 
 const orNull = (value: string) => value.trim() || null;
 
-export function createAccountFormSchema(options: { language: Language }) {
+/** `bankRef`: banka bilgisi alanının türü (`bankRefKind`); verilmezse yalnızca IBAN. */
+export function createAccountFormSchema(options: { language: Language; bankRef?: BankRefKind }) {
+  const bankRef = options.bankRef ?? 'iban';
   return z
     .object({
       type: z.enum(ACCOUNT_TYPES),
@@ -54,8 +56,9 @@ export function createAccountFormSchema(options: { language: Language }) {
       if (!name) issue('name', 'validation.required');
       else if (name.length > ACCOUNT_NAME_MAX_LENGTH) issue('name', 'validation.tooLong');
 
-      if (v.type === 'bank' && v.iban.trim() && !isValidIban(v.iban)) {
-        issue('iban', 'validation.ibanInvalid');
+      if (v.type === 'bank' && v.iban.trim()) {
+        const ibanIssue = bankRefIssue(v.iban, bankRef);
+        if (ibanIssue) issue('iban', ibanIssue);
       }
 
       if (v.openingBalance.trim()) {
@@ -73,7 +76,7 @@ export function createAccountFormSchema(options: { language: Language }) {
         type: v.type,
         name: v.name.trim().replace(/\s+/g, ' '),
         bankName: isBank ? orNull(v.bankName) : null,
-        iban: iban ? normalizeIban(iban) : null,
+        iban: iban ? normalizeBankRef(iban, bankRef) : null,
         openingBalanceMinor: opening?.ok ? opening.minor : 0,
       };
     });

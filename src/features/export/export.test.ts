@@ -1,7 +1,9 @@
 import { createInstance, type TFunction } from 'i18next';
 import * as XLSX from 'xlsx';
 
-import { resources } from '@/core/i18n';
+import type { Country } from '@/core/country';
+import { resources, translationLocale } from '@/core/i18n';
+import { formatLocale } from '@/core/money';
 import { createSeededTestDb } from '@/db/testing';
 
 import { periodBuckets } from '@/core/periods';
@@ -9,14 +11,22 @@ import { periodBuckets } from '@/core/periods';
 import { reportHtml, statementHtml, type FormatContext } from './documents';
 import { buildWorkbook, workbookBase64 } from './workbook';
 
-async function context(language: 'tr' | 'en'): Promise<FormatContext> {
+async function context(
+  language: 'tr' | 'en',
+  country: Country = language === 'tr' ? 'TR' : 'GB',
+): Promise<FormatContext> {
   const i18n = createInstance();
-  await i18n.init({ lng: language, resources, interpolation: { escapeValue: false } });
+  await i18n.init({
+    lng: translationLocale(language, country),
+    resources,
+    interpolation: { escapeValue: false },
+  });
   return {
     t: i18n.t.bind(i18n) as TFunction,
     language,
     currency: 'TRY',
-    locale: language === 'tr' ? 'tr-TR' : 'en-GB',
+    country,
+    locale: formatLocale(language, country),
     today: '2026-10-21',
     pdfPagination: 'css',
   };
@@ -227,7 +237,7 @@ describe('buildWorkbook', () => {
       await context('en'),
     );
     const contacts = XLSX.utils.sheet_to_json<unknown[]>(workbook.Sheets.Contacts!, { header: 1 });
-    expect(contacts[0]).toContain('Tax ID');
+    expect(contacts[0]).toContain('UTR'); // İngiltere
     expect(contacts[1]).toContain('10000000146');
   });
 });

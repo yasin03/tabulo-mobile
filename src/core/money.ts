@@ -1,7 +1,8 @@
 // Tutar ayrıştırma ve biçimlendirme (PROMPT.md 6.1).
 // Tutarlar her yerde kuruş cinsinden TAM SAYI'dır; burada float ile para hesabı yapılmaz.
 
-import type { Language } from './i18n';
+import type { Country } from './country';
+import { translationLocale, type Language } from './i18n';
 
 export const CURRENCIES = ['TRY', 'GBP', 'USD'] as const;
 export type Currency = (typeof CURRENCIES)[number];
@@ -97,10 +98,15 @@ export interface MoneyFormatOptions {
 
 export const CURRENCY_SYMBOLS: Record<Currency, string> = { TRY: '₺', GBP: '£', USD: '$' };
 
-/** Görüntüleme yereli. Para birimi İngilizcede İngiltere/ABD biçimini seçer. */
-export function formatLocale(language: Language, currency: Currency): string {
-  if (language === 'tr') return 'tr-TR';
-  return currency === 'USD' ? 'en-US' : 'en-GB';
+/** Tarih / saat / hafta başı yereli: tr-TR; İngilizcede işletme ülkesine göre en-US veya en-GB. */
+export function formatLocale(language: Language, country: Country): string {
+  const locale = translationLocale(language, country);
+  return locale === 'tr' ? 'tr-TR' : locale;
+}
+
+/** Sayı yereli: yalnızca dile bağlı (en-US ve en-GB sayıları aynı yazar: `1,500.00`). */
+export function numberLocale(language: Language): string {
+  return language === 'tr' ? 'tr-TR' : 'en-GB';
 }
 
 const formatterCache = new Map<string, Intl.NumberFormat>();
@@ -138,9 +144,7 @@ export function formatMoney(minor: number, options: MoneyFormatOptions): string 
   assertMinor(minor);
   const symbol = CURRENCY_SYMBOLS[options.currency];
   // Kuruştan ana birime çevirme yalnızca gösterim için; hesaplamada kullanılmaz.
-  const number = getFormatter(formatLocale(options.language, options.currency)).format(
-    Math.abs(minor) / 100,
-  );
+  const number = getFormatter(numberLocale(options.language)).format(Math.abs(minor) / 100);
   return options.language === 'tr' ? `${number}${NBSP}${symbol}` : `${symbol}${number}`;
 }
 
@@ -202,7 +206,7 @@ export function compactAmount(
   assertMinor(minor);
   const major = minor / 100;
   const [unit, divisor] = COMPACT_STEPS.find(([, step]) => Math.abs(major) >= step) ?? ['none', 1];
-  const locale = formatLocale(options.language, options.currency);
+  const locale = numberLocale(options.language);
   let formatter = compactFormatterCache.get(locale);
   if (!formatter) {
     formatter = new Intl.NumberFormat(locale, { maximumFractionDigits: 1, useGrouping: true });

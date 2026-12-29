@@ -108,6 +108,7 @@
     "business": "Business",
     "businessProfile": "Business profile",
     "currency": "Currency",
+    "country": "Country",
     "definitions": "Lists",
     "accounts": "Accounts",
     "transactionTypes": "Categories",
@@ -128,7 +129,7 @@
     "phone": "Phone",
     "email": "Email",
     "city": "City",
-    "district": "County / State",
+    "district": "County",
     "address": "Address",
     "taxNumber": "Company / VAT No",
     "note": "Note",
@@ -171,22 +172,22 @@
     },
     "transactionTypes": {
       "sales": "Sales",
-      "serviceFee": "Service Revenue",
+      "serviceFee": "Service Income",
       "contactCollection": "Customer Payments",
       "rentIncome": "Rental Income",
       "interestIncome": "Interest Income",
       "otherIncome": "Other Income",
-      "naturalGas": "Natural Gas",
+      "naturalGas": "Gas",
       "electricity": "Electricity",
-      "shipping": "Shipping",
+      "shipping": "Postage & Delivery",
       "rent": "Rent",
       "officeExpense": "Office Expenses",
-      "personnel": "Payroll",
-      "socialSecurity": "Payroll Taxes",
+      "personnel": "Wages",
+      "socialSecurity": "PAYE & NI",
       "water": "Water",
-      "tax": "Taxes",
+      "tax": "Tax",
       "fuel": "Fuel",
-      "food": "Meals",
+      "food": "Food & Drink",
       "otherExpense": "Other Expenses"
     },
     "subjects": {
@@ -223,6 +224,7 @@
     },
     "dateInvalid": "Choose a valid date.",
     "ibanInvalid": "Enter a valid IBAN.",
+    "bankRefInvalid": "Bank details can only contain letters, digits, spaces and hyphens.",
     "intervalInvalid": "Must be between 1 and 12.",
     "endBeforeStart": "End date can't be before the start date.",
     "timeInvalid": "Choose a valid time.",
@@ -285,9 +287,11 @@
     "name": "Full name",
     "companyName": "Company name",
     "nationalId": "Turkish ID No",
-    "nationalIdIntl": "Tax ID",
+    "nationalIdGB": "UTR",
+    "nationalIdUS": "Tax ID",
     "taxNumber": "Tax No",
-    "taxNumberIntl": "Company / VAT No",
+    "taxNumberGB": "Company / VAT No",
+    "taxNumberUS": "EIN",
     "taxOffice": "Tax office",
     "contactSection": "Contact details",
     "phone": "Phone",
@@ -297,7 +301,8 @@
     "city": "Province",
     "district": "District",
     "cityIntl": "City",
-    "districtIntl": "County / State",
+    "districtGB": "County",
+    "districtUS": "State",
     "selectCity": "Select province",
     "selectDistrict": "Select district",
     "selectCityFirst": "Select a province first",
@@ -440,7 +445,7 @@
     "noType": "No category",
     "noSubject": "No subject",
     "noExpenses": "No payments in this period.",
-    "rowA11y": "{{name}}: {{amount}}, {{percent}} percent",
+    "rowA11y": "{{name}}: {{amount}}, {{percent}} per cent",
     "accounts": "Account balances",
     "accountsAsOf": "As of {{date}}",
     "compact": {
@@ -558,6 +563,16 @@
       "tooManyDecimals": "Use at most 6 decimal places."
     }
   },
+  "country": {
+    "names": {
+      "TR": "Türkiye",
+      "GB": "United Kingdom",
+      "US": "United States"
+    },
+    "hint": "Your business's country. Tax and ID fields, the address format, bank details (IBAN, sort code, routing number) and phone numbers typed without a country code follow it. It's separate from language and currency.",
+    "onboardingHint": "Sets the tax, address and bank fields.",
+    "saved": "Country saved"
+  },
   "definitions": {
     "add": "Add",
     "name": "Name",
@@ -591,6 +606,9 @@
     "bankName": "Bank name",
     "iban": "IBAN",
     "ibanHint": "Optional. Can be shown on statements.",
+    "bankRefGb": "Sort code & account no / IBAN",
+    "bankRefUs": "Routing & account no",
+    "bankRefHint": "Optional.",
     "openingBalance": "Opening balance",
     "openingHint": "The amount in this account when you start using the app.",
     "deleteBlocked": {
@@ -642,7 +660,7 @@
     "paidFinished": "Saved. This recurring payment is complete.",
     "empty": {
       "title": "No recurring payments",
-      "description": "Add payments that repeat, like rent, payroll taxes or subscriptions, and we'll remind you when they're due."
+      "description": "Add payments that repeat, like rent, PAYE or subscriptions, and we'll remind you when they're due."
     },
     "due": {
       "today": "Today",

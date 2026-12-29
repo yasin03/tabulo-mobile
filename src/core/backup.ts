@@ -29,7 +29,7 @@ export const BACKUP_APP_ID = 'tabulo';
  * Yedeğin veritabanı şema sürümü = migration sayısı (test kontrol eder). Yeni migration eklenince artır;
  * eski sürümlü yedekler için `upgradeTables`'a dönüştürme adımı ekle.
  */
-export const BACKUP_SCHEMA_VERSION = 2;
+export const BACKUP_SCHEMA_VERSION = 3;
 
 /** Zip içinde JSON'un adı. */
 export const BACKUP_JSON_NAME = 'tabulo-backup.json';
@@ -160,6 +160,13 @@ function upgradeTables(
         ...row,
         is_cash: isCashRow(row) ? 1 : 0,
       })),
+    };
+  }
+  if (schemaVersion < 3) {
+    // 3: business_profile.country. Boş kalır; geri yüklemeden sonra dil + para biriminden türetilir.
+    result = {
+      ...result,
+      business_profile: mapRows(result.business_profile, (row) => ({ ...row, country: null })),
     };
   }
   return result;

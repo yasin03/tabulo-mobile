@@ -1,0 +1,1111 @@
+{
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "close": "Close",
+    "done": "Done",
+    "retry": "Try again",
+    "comingSoon": "This section is coming soon.",
+    "edit": "Edit",
+    "delete": "Delete",
+    "undo": "Undo",
+    "ok": "OK",
+    "search": "Search",
+    "clear": "Clear",
+    "comingSoonTitle": "Coming soon",
+    "continue": "Continue",
+    "back": "Back",
+    "loading": "Loading"
+  },
+  "brand": {
+    "name": "tabulo"
+  },
+  "tabs": {
+    "home": "Home",
+    "contacts": "Contacts",
+    "add": "Add transaction",
+    "reports": "Reports",
+    "settings": "Settings"
+  },
+  "home": {
+    "notifications": "Notifications",
+    "cashFlowNet": "Net this month",
+    "cashFlowNetOf": "Net for {{month}}",
+    "moneyIn": "Money in",
+    "moneyOut": "Money out",
+    "moneyInThisMonth": "Money in this month",
+    "moneyOutThisMonth": "Money out this month",
+    "moneyInHint": "Opens this month's money in",
+    "moneyOutHint": "Opens this month's money out",
+    "contactBalance": "Customer & supplier balance",
+    "contactBalanceAsOf": "Customer & supplier balance as of {{date}}",
+    "contactsOnlyNote": "Customers and suppliers only; excludes cash and bank",
+    "cardCashFlow": "Cash flow card",
+    "cardContacts": "Customer and supplier balance card",
+    "selectMonth": "Month: {{month}}. Tap to change",
+    "receivable": "Owed to you",
+    "payable": "You owe",
+    "monthPicker": "Choose a month",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "thisMonth": "Back to this month",
+    "seeAll": "See all",
+    "seeAllCount": "See all ({{count}})",
+    "accounts": "Account balances",
+    "accountHint": "Opens this account's entries",
+    "statement": "Statement",
+    "dueReceivables": "Payments due to you",
+    "due": {
+      "today": "Today",
+      "inDays_one": "In {{count}} day",
+      "inDays_other": "In {{count}} days",
+      "overdue_one": "{{count}} day overdue",
+      "overdue_other": "{{count}} days overdue"
+    },
+    "recent": "Recent entries",
+    "empty": {
+      "title": "No entries yet",
+      "description": "Add your first payment in or out to see your summary here."
+    },
+    "upcomingPayments": "Upcoming payments",
+    "remindersDue_one": "Notifications, {{count}} reminder due",
+    "remindersDue_other": "Notifications, {{count}} reminders due",
+    "accountToday": "{{amount}} today"
+  },
+  "movementTypes": {
+    "collection": "Money in",
+    "payment": "Money out",
+    "credit_sale": "Sale on credit",
+    "credit_purchase": "Purchase on credit",
+    "opening": "Opening balance"
+  },
+  "movementSheet": {
+    "title": "What would you like to add?",
+    "collectionHint": "Money received into cash or bank",
+    "paymentHint": "Money paid out of cash or bank",
+    "credit_saleHint": "The customer owes you",
+    "credit_purchaseHint": "You owe the supplier",
+    "openingHint": "Balance carried over with this contact"
+  },
+  "transaction": {
+    "newTitle": "New: {{type}}"
+  },
+  "settings": {
+    "appearance": "Appearance",
+    "theme": "Theme",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "System",
+    "language": "Language",
+    "languageTr": "Türkçe",
+    "languageEn": "English",
+    "developer": "Developer",
+    "formDemo": "Sample form (keyboard test)",
+    "privacyNote": "Your business records are stored only on this device. If usage data sharing is on, only anonymous usage information is sent.",
+    "usageData": "Share usage data",
+    "usageDataHint": "Helps us improve the app. Your records, such as contacts, amounts and notes, are never sent.",
+    "version": "Version {{version}}",
+    "business": "Business",
+    "businessProfile": "Business profile",
+    "currency": "Currency",
+    "country": "Country",
+    "definitions": "Lists",
+    "accounts": "Accounts",
+    "transactionTypes": "Categories",
+    "subjects": "Subjects",
+    "reminders": "Reminders",
+    "notifications": "Notifications",
+    "defaultRemindTime": "Default reminder time",
+    "defaultRemindTimeHint": "New recurring payments and reminders start with this time.",
+    "data": "Data",
+    "security": "Security",
+    "haptics": "Haptic feedback",
+    "sampleData": "Add sample data (performance)",
+    "sampleDataConfirm": "This adds 1,000 contacts and 10,000 transactions. Development only; reinstall the app to remove them."
+  },
+  "formDemo": {
+    "title": "Sample form",
+    "name": "Full name",
+    "phone": "Phone",
+    "email": "Email",
+    "city": "City",
+    "district": "State",
+    "address": "Address",
+    "taxNumber": "EIN",
+    "note": "Note",
+    "saved": "Saved"
+  },
+  "errors": {
+    "title": "Something went wrong",
+    "description": "An unexpected error occurred. Your data is safe.",
+    "domain": {
+      "notFound": "Record not found.",
+      "nameRequired": "Name can't be empty.",
+      "contactHasTransactions": "Contacts with transactions can't be deleted.",
+      "generic": "Something went wrong. Please try again.",
+      "contactPassive": "An inactive contact can't be used in a new entry.",
+      "accountPassive": "An inactive account can't be used in a new entry.",
+      "transactionTypePassive": "An inactive category can't be used in a new entry.",
+      "subjectPassive": "An inactive subject can't be used in a new entry.",
+      "transactionTypeMismatch": "This category doesn't match the entry type.",
+      "accountHasTransactions": "An account with entries can't be deleted.",
+      "systemRecordNotDeletable": "Built-in items can't be deleted; you can deactivate them.",
+      "exchangeRateRequired": "Enter an exchange rate to change the currency.",
+      "conversionOverflow": "A converted amount is too large. Check the exchange rate.",
+      "recurringEnded": "This recurring payment has ended or is inactive. Edit it and update the date to continue.",
+      "backupInvalid": "This file is not a valid Tabulo backup, or it is damaged.",
+      "backupTooNew": "This backup was made with a newer version of the app. Please update the app first."
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "goHome": "Go to home"
+  },
+  "personTypes": {
+    "individual": "Individual",
+    "company": "Company"
+  },
+  "seed": {
+    "accounts": {
+      "cash": "Cash",
+      "bank": "Bank"
+    },
+    "transactionTypes": {
+      "sales": "Sales",
+      "serviceFee": "Service Revenue",
+      "contactCollection": "Customer Payments",
+      "rentIncome": "Rental Income",
+      "interestIncome": "Interest Income",
+      "otherIncome": "Other Income",
+      "naturalGas": "Natural Gas",
+      "electricity": "Electricity",
+      "shipping": "Shipping",
+      "rent": "Rent",
+      "officeExpense": "Office Expenses",
+      "personnel": "Payroll",
+      "socialSecurity": "Payroll Taxes",
+      "water": "Water",
+      "tax": "Taxes",
+      "fuel": "Fuel",
+      "food": "Meals",
+      "otherExpense": "Other Expenses"
+    },
+    "subjects": {
+      "general": "General",
+      "vehicle": "Vehicle",
+      "office": "Office",
+      "other": "Other"
+    }
+  },
+  "unsaved": {
+    "title": "Unsaved changes",
+    "message": "If you leave now, your changes will be lost.",
+    "keepEditing": "Keep editing",
+    "discard": "Leave"
+  },
+  "validation": {
+    "required": "This field is required.",
+    "tooLong": "Too long.",
+    "taxNumberInvalid": "Tax number must be 10 digits.",
+    "phoneInvalid": "Enter a valid phone number.",
+    "emailInvalid": "Enter a valid email address.",
+    "fixErrors": "Please fix the highlighted fields.",
+    "amount": {
+      "empty": "Enter an amount.",
+      "invalid": "Enter a valid amount.",
+      "negative": "Amount can't be negative.",
+      "tooManyDecimals": "Use at most 2 decimal places.",
+      "tooLarge": "Amount is too large.",
+      "notPositive": "Amount must be greater than zero."
+    },
+    "nationalId": {
+      "length": "Turkish ID number must be 11 digits.",
+      "firstDigit": "Turkish ID number can't start with 0."
+    },
+    "dateInvalid": "Choose a valid date.",
+    "ibanInvalid": "Enter a valid IBAN.",
+    "bankRefInvalid": "Bank details can only contain letters, digits, spaces and hyphens.",
+    "intervalInvalid": "Must be between 1 and 12.",
+    "endBeforeStart": "End date can't be before the start date.",
+    "timeInvalid": "Choose a valid time.",
+    "timeInPast": "You can't choose a time in the past."
+  },
+  "contactRoles": {
+    "customer": "Customer",
+    "supplier": "Supplier",
+    "both": "Both"
+  },
+  "contacts": {
+    "add": "Add contact",
+    "searchPlaceholder": "Search name, phone or city",
+    "filters": {
+      "label": "Filter",
+      "all": "All",
+      "customer": "Customers",
+      "supplier": "Suppliers",
+      "debtors": "Owe you",
+      "creditors": "You owe",
+      "passive": "Inactive"
+    },
+    "sort": {
+      "title": "Sort",
+      "name": "By name",
+      "balance": "By balance",
+      "lastActivity": "By last activity"
+    },
+    "empty": {
+      "title": "No contacts yet",
+      "description": "Add your customers and suppliers to see who owes what at a glance."
+    },
+    "noResults": {
+      "title": "No results",
+      "description": "Try a different search or filter."
+    },
+    "passiveTag": "Inactive",
+    "balanceReceivable": "Owes you {{amount}}",
+    "balancePayable": "You owe {{amount}}",
+    "balanceSettled": "Settled",
+    "actions": {
+      "deactivate": "Make inactive",
+      "activate": "Make active",
+      "hint": "Long press or swipe for actions"
+    },
+    "saved": "Contact saved",
+    "deleted": "{{name}} deleted",
+    "deactivated": "{{name}} is now inactive",
+    "activated": "{{name}} is now active",
+    "deleteBlocked": {
+      "title": "Can't delete this contact",
+      "message": "Contacts with transactions can't be deleted. You can make it inactive instead; its history and balance are kept."
+    }
+  },
+  "contactForm": {
+    "newTitle": "New contact",
+    "editTitle": "Edit contact",
+    "personType": "Type",
+    "role": "Contact type",
+    "name": "Full name",
+    "companyName": "Company name",
+    "nationalId": "Turkish ID No",
+    "nationalIdGB": "UTR",
+    "nationalIdUS": "Tax ID",
+    "taxNumber": "Tax No",
+    "taxNumberGB": "Company / VAT No",
+    "taxNumberUS": "EIN",
+    "taxOffice": "Tax office",
+    "contactSection": "Contact details",
+    "phone": "Phone",
+    "phoneHint": "Without a country code, {{code}} is assumed.",
+    "email": "Email",
+    "addressSection": "Address",
+    "city": "Province",
+    "district": "District",
+    "cityIntl": "City",
+    "districtGB": "County",
+    "districtUS": "State",
+    "selectCity": "Select province",
+    "selectDistrict": "Select district",
+    "selectCityFirst": "Select a province first",
+    "address": "Street address",
+    "note": "Note",
+    "active": "Active",
+    "activeHint": "Inactive contacts are hidden from the list and can't be used in new transactions.",
+    "openingSection": "Opening balance",
+    "openingHint": "If there's an existing balance with this contact, enter it and an opening balance entry will be created.",
+    "openingAmount": "Amount",
+    "openingReceivable": "They owe me",
+    "openingPayable": "I owe them",
+    "optional": "optional"
+  },
+  "picker": {
+    "searchPlaceholder": "Search",
+    "noResults": "No results"
+  },
+  "transactionForm": {
+    "editTitle": "Edit entry",
+    "movementType": "Entry type",
+    "amount": "Amount",
+    "contact": "Contact",
+    "selectContact": "Choose a contact",
+    "selectContactOptional": "Choose a contact (optional)",
+    "noContacts": "No active contacts yet",
+    "cash": "Paid on the spot",
+    "cashHint": {
+      "collection": "Paid at the time of sale; the contact's balance doesn't change.",
+      "payment": "Paid at the time of purchase; the contact's balance doesn't change."
+    },
+    "settleHint": {
+      "collection": "Reduces what the contact owes us.",
+      "payment": "Reduces what we owe the contact."
+    },
+    "account": "Account",
+    "noAccounts": "No active accounts. Add one in Settings.",
+    "openingDirection": "Balance direction",
+    "date": "Date",
+    "dueDate": "Due date",
+    "noDueDate": "No due date",
+    "detailsSection": "Details",
+    "incomeType": "Income category",
+    "expenseType": "Expense category",
+    "selectType": "Choose a category",
+    "subject": "Subject",
+    "selectSubject": "Choose a subject",
+    "description": "Description",
+    "documentNo": "Reference no.",
+    "saved": "Saved",
+    "addAnother": "Add another",
+    "draftRestored": "Your unfinished entry was restored"
+  },
+  "transactionDetail": {
+    "title": "Entry details",
+    "type": "Category",
+    "contactBalance": "Contact balance",
+    "cashNoEffect": "Not affected (paid on the spot)"
+  },
+  "transactions": {
+    "title": "All entries",
+    "searchPlaceholder": "Search description or reference",
+    "runningBalance": "Balance {{amount}}",
+    "attachmentCount_one": "{{count}} attachment",
+    "attachmentCount_other": "{{count}} attachments",
+    "actionsHint": "Press and hold or swipe for actions",
+    "deleted": "Entry deleted",
+    "actions": {
+      "open": "Open"
+    },
+    "empty": {
+      "title": "No entries yet",
+      "description": "Use the + button below to add money in, money out or credit sales."
+    }
+  },
+  "transactionFilters": {
+    "title": "Filter",
+    "reset": "Reset",
+    "apply": "Apply",
+    "period": "Period",
+    "periods": {
+      "all": "All",
+      "thisMonth": "This month",
+      "lastMonth": "Last month",
+      "thisYear": "This year",
+      "custom": "Custom range"
+    },
+    "from": "From",
+    "to": "To",
+    "noLimit": "No limit",
+    "records": "Records",
+    "any": "Any",
+    "income": "Income",
+    "expense": "Expense",
+    "buttonActive": "Filter, {{count}} active"
+  },
+  "reports": {
+    "export": "Export",
+    "unitLabel": "Period type",
+    "units": {
+      "day": "Day",
+      "week": "Week",
+      "month": "Month",
+      "year": "Year",
+      "custom": "Custom"
+    },
+    "previous": "Previous period",
+    "next": "Next period",
+    "backToCurrent": {
+      "day": "Back to today",
+      "week": "Back to this week",
+      "month": "Back to this month",
+      "year": "Back to this year"
+    },
+    "changeRange": "Change range: {{period}}",
+    "customRange": {
+      "title": "Custom range",
+      "from": "From",
+      "to": "To",
+      "apply": "Apply"
+    },
+    "summary": {
+      "net": "Net (money in − money out)",
+      "income": "Money in",
+      "expense": "Money out",
+      "creditSales": "Sales on credit",
+      "creditPurchases": "Purchases on credit",
+      "transactionCount_one": "{{count}} transaction",
+      "transactionCount_other": "{{count}} transactions",
+      "openList": "{{label}}: {{amount}}. Show transactions"
+    },
+    "chart": {
+      "title": "Money in and out",
+      "hint": "Press and hold the chart for details",
+      "a11y": "Money in and out chart, {{period}}. Total in {{income}}, total out {{expense}}.",
+      "empty": "No money in or out in this period."
+    },
+    "byType": "Spending by category",
+    "bySubject": "Spending by subject",
+    "noType": "No category",
+    "noSubject": "No subject",
+    "noExpenses": "No payments in this period.",
+    "rowA11y": "{{name}}: {{amount}}, {{percent}} percent",
+    "accounts": "Account balances",
+    "accountsAsOf": "As of {{date}}",
+    "compact": {
+      "none": "{{value}}",
+      "thousand": "{{value}}K",
+      "million": "{{value}}M",
+      "billion": "{{value}}B"
+    },
+    "empty": {
+      "title": "No transactions in this period",
+      "description": "Use the arrows to move to another period or change the period type."
+    },
+    "percent": "{{value}}%",
+    "showAll": "Show all ({{count}})",
+    "showLess": "Show less"
+  },
+  "attachments": {
+    "title": "Attachments",
+    "add": "Add attachment",
+    "takePhoto": "Take photo",
+    "chooseFromLibrary": "Choose from library",
+    "choosePdf": "Choose PDF",
+    "pdf": "PDF",
+    "photo": "Photo",
+    "openHint": "Opens the attachment",
+    "remove": "Remove {{name}}",
+    "openSettings": "Open Settings",
+    "pickFailed": "Couldn't add the attachment. Please try again.",
+    "cameraPrompt": {
+      "title": "Camera access",
+      "message": "Tabulo needs the camera to photograph receipts and invoices for your entries."
+    },
+    "cameraDenied": {
+      "title": "Camera access is off",
+      "message": "To take photos, allow camera access for Tabulo in your phone's Settings."
+    }
+  },
+  "contactDetail": {
+    "title": "Contact",
+    "moreActions": "More options",
+    "call": "Call {{phone}}",
+    "balance": {
+      "receivable": "Owes you",
+      "payable": "You owe",
+      "settled": "Settled"
+    },
+    "due": "Due: {{date}}",
+    "overdue": "Overdue: {{date}}",
+    "sendStatement": "Send statement",
+    "remind": "Remind",
+    "whatsapp": "WhatsApp message",
+    "filters": {
+      "all": "All",
+      "sales": "Sales",
+      "purchases": "Purchases",
+      "collections": "Money in",
+      "payments": "Money out"
+    },
+    "empty": {
+      "title": "No entries yet",
+      "description": "Add sales, payments received or payments made with this contact using the button below."
+    },
+    "emptyFiltered": "No entries for this filter",
+    "passiveTitle": "This contact is inactive",
+    "passiveMessage": "You can't add entries to an inactive contact. Activate it first.",
+    "whatsappMessage": {
+      "receivable": "Hi {{name}}, as of {{date}} your balance is {{amount}}. Just to let you know.",
+      "payable": "Hi {{name}}, as of {{date}} we owe you {{amount}}. Just to let you know.",
+      "settled": "Hi {{name}}, as of {{date}} your account has no outstanding balance. Just to let you know."
+    },
+    "whatsappSignature": "– {{business}}",
+    "whatsappMessageLabel": "Message",
+    "whatsappOpen": "Open WhatsApp",
+    "whatsappFailedTitle": "Couldn't open WhatsApp",
+    "whatsappFailed": "The link couldn't be opened. Make sure WhatsApp is installed."
+  },
+  "dates": {
+    "today": "Today",
+    "yesterday": "Yesterday"
+  },
+  "businessForm": {
+    "saved": "Business profile saved",
+    "hint": "These details appear at the top of contact statements (PDF). All fields are optional.",
+    "logo": "Logo",
+    "logoHint": "Shown at the top of statements.",
+    "addLogo": "Add logo",
+    "changeLogo": "Change logo",
+    "removeLogo": "Remove logo",
+    "name": "Business name",
+    "taxSection": "Tax details"
+  },
+  "currency": {
+    "names": {
+      "TRY": "Turkish lira",
+      "GBP": "British pound",
+      "USD": "US dollar"
+    },
+    "current": "Current",
+    "apply": "Change currency",
+    "convert": "Convert",
+    "changed": "Currency changed to {{currency}}",
+    "conversionNote": "All saved amounts (entries, account opening balances) will be converted at today's single rate. Settled balances stay settled. This can't be undone.",
+    "rateLabel": "Rate: 1 {{base}} = how many {{quote}}?",
+    "refreshRate": "Fetch the latest rate again",
+    "fetchFailed": "Couldn't get the latest rate. Check your connection or enter the rate yourself.",
+    "rateSource": "Source: European Central Bank reference rate, {{date}}",
+    "sample": "Example: {{sample}}",
+    "noDataNote": "No amounts saved yet, so nothing needs converting.",
+    "confirmTitle": "Convert all amounts?",
+    "confirmMessage": "All saved amounts will be converted at {{rate}}. This can't be undone.",
+    "rateErrors": {
+      "empty": "Enter a rate.",
+      "invalid": "Enter a valid rate (e.g. 1.33).",
+      "notPositive": "The rate must be greater than zero.",
+      "tooManyDecimals": "Use at most 6 decimal places."
+    }
+  },
+  "country": {
+    "names": {
+      "TR": "Türkiye",
+      "GB": "United Kingdom",
+      "US": "United States"
+    },
+    "hint": "Your business's country. Tax and ID fields, the address format, bank details (IBAN, sort code, routing number) and phone numbers typed without a country code follow it. It's separate from language and currency.",
+    "onboardingHint": "Sets the tax, address and bank fields.",
+    "saved": "Country saved"
+  },
+  "definitions": {
+    "add": "Add",
+    "name": "Name",
+    "rename": "Rename",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "hint": "Tap a row to rename, reorder or deactivate it. Inactive items can't be used in new entries; past entries are kept.",
+    "rowHint": "Opens options",
+    "system": "Built-in",
+    "deleted": "{{name}} deleted",
+    "systemTitle": "Built-in items can't be deleted",
+    "systemMessage": "You can rename or deactivate built-in items.",
+    "newIncomeType": "New income category",
+    "newExpenseType": "New expense category",
+    "newSubject": "New subject"
+  },
+  "accountTypes": {
+    "cash": "Cash",
+    "bank": "Bank"
+  },
+  "accounts": {
+    "add": "Add account",
+    "newTitle": "New account",
+    "editTitle": "Edit account",
+    "saved": "Account saved",
+    "hint": "Your cash and bank accounts. Balance = opening balance + money in − money out.",
+    "type": "Account type",
+    "name": "Account name",
+    "namePlaceholderCash": "e.g. Cash",
+    "namePlaceholderBank": "e.g. Chase",
+    "bankName": "Bank name",
+    "iban": "IBAN",
+    "ibanHint": "Optional. Can be shown on statements.",
+    "bankRefGb": "Sort code & account no / IBAN",
+    "bankRefUs": "Routing & account no",
+    "bankRefHint": "Optional.",
+    "openingBalance": "Opening balance",
+    "openingHint": "The amount in this account when you start using the app.",
+    "deleteBlocked": {
+      "title": "This account can't be deleted",
+      "message": "Accounts with entries can't be deleted. You can deactivate it; its entries and balance are kept."
+    }
+  },
+  "notifications": {
+    "channel": "Payment and collection reminders",
+    "permission": {
+      "title": "Reminder notifications",
+      "message": "Allow notifications so we can remind you when a payment or collection is due. You can allow them on the next screen.",
+      "later": "Not now"
+    },
+    "denied": {
+      "title": "Notifications are off",
+      "message": "Reminders won't arrive as notifications. You can turn them on in your phone's settings.",
+      "openSettings": "Settings"
+    },
+    "payment": {
+      "today": "Due today: {{amount}}",
+      "tomorrow": "Due tomorrow: {{amount}}",
+      "inDays_one": "Due in {{count}} day ({{date}}): {{amount}}",
+      "inDays_other": "Due in {{count}} days ({{date}}): {{amount}}"
+    },
+    "collection": {
+      "today": "To collect today: {{amount}}",
+      "tomorrow": "To collect tomorrow: {{amount}}",
+      "inDays_one": "To collect in {{count}} day ({{date}}): {{amount}}",
+      "inDays_other": "To collect in {{count}} days ({{date}}): {{amount}}"
+    },
+    "reminder": {
+      "title": "Payment reminder: {{name}}",
+      "body": "Check their balance and remind them to pay."
+    }
+  },
+  "recurring": {
+    "title": "Recurring payments",
+    "newTitle": "New recurring payment",
+    "editTitle": "Edit recurring payment",
+    "add": "Add recurring payment",
+    "saved": "Saved",
+    "deleted": "Recurring payment deleted",
+    "finished": "Completed",
+    "inactiveSection": "Inactive and completed",
+    "hint": "Tap \"Mark paid\" when you pay: the transaction is recorded and the next date moves forward.",
+    "dueOn": "Due {{date}}",
+    "paid": "Saved. Next: {{date}}",
+    "paidFinished": "Saved. This recurring payment is complete.",
+    "empty": {
+      "title": "No recurring payments",
+      "description": "Add payments that repeat, like rent, payroll taxes or subscriptions, and we'll remind you when they're due."
+    },
+    "due": {
+      "today": "Today",
+      "inDays_one": "{{count}} day left",
+      "inDays_other": "{{count}} days left",
+      "overdue_one": "Overdue · {{count}} day",
+      "overdue_other": "Overdue · {{count}} days",
+      "later_one": "In {{count}} day · {{date}}",
+      "later_other": "In {{count}} days · {{date}}"
+    },
+    "frequency": {
+      "weekly": "Weekly",
+      "monthly": "Monthly",
+      "yearly": "Yearly"
+    },
+    "every": {
+      "weekly_one": "Every week",
+      "weekly_other": "Every {{count}} weeks",
+      "monthly_one": "Every month",
+      "monthly_other": "Every {{count}} months",
+      "yearly_one": "Every year",
+      "yearly_other": "Every {{count}} years"
+    },
+    "remindDays_zero": "Same day",
+    "remindDays_one": "{{count}} day before",
+    "remindDays_other": "{{count}} days before",
+    "pay": {
+      "payment": "Mark paid",
+      "collection": "Mark received",
+      "paymentTitle": "Mark as paid",
+      "collectionTitle": "Mark as received",
+      "paymentSubmit": "Save payment",
+      "collectionSubmit": "Save collection",
+      "paymentDate": "Payment date",
+      "collectionDate": "Collection date",
+      "paymentHint": "A money-out transaction is created and the next due date moves forward by one period.",
+      "collectionHint": "A money-in transaction is created and the next due date moves forward by one period."
+    },
+    "form": {
+      "type": "Type",
+      "payment": "Money out",
+      "collection": "Money in",
+      "title": "Title",
+      "titlePlaceholderPayment": "e.g. Shop rent",
+      "titlePlaceholderCollection": "e.g. Monthly maintenance fee",
+      "frequency": "Frequency",
+      "intervalDecrease": "Decrease interval",
+      "intervalIncrease": "Increase interval",
+      "firstDate": "First due date",
+      "nextDate": "Next due date",
+      "endDate": "End date",
+      "noEndDate": "No end date",
+      "reminderSection": "Reminder",
+      "remindDaysBefore": "When should we remind you?",
+      "remindTime": "Time"
+    },
+    "lastPaid": {
+      "payment": "Last paid: {{date}}",
+      "collection": "Last received: {{date}}"
+    }
+  },
+  "reminders": {
+    "title": "Reminders",
+    "newTitle": "Payment reminder",
+    "editTitle": "Edit reminder",
+    "saved": "Reminder set",
+    "completed": "Done",
+    "deleted": "Reminder deleted",
+    "complete": "Done",
+    "contact": "Contact",
+    "date": "Date",
+    "time": "Time",
+    "note": "Note",
+    "notePlaceholder": "e.g. Call about the remaining balance",
+    "dueSection": "Due now",
+    "upcomingSection": "Upcoming",
+    "empty": {
+      "title": "No pending reminders",
+      "description": "Use \"Remind\" on a contact's page to set a payment reminder."
+    }
+  },
+  "export": {
+    "footer": "Created with Tabulo",
+    "generated": "Created on {{date}}",
+    "side": {
+      "debit": "(Dr)",
+      "credit": "(Cr)"
+    },
+    "includeIds": "Include ID numbers",
+    "includeIdsHint": "Personal tax IDs are left out of the file by default.",
+    "period": "Period",
+    "periods": {
+      "all": "All",
+      "thisMonth": "This month",
+      "lastMonth": "Last month",
+      "thisYear": "This year",
+      "custom": "Custom"
+    },
+    "from": "From",
+    "to": "To",
+    "failed": "Couldn't create the file. Please try again.",
+    "shareUnavailable": "Sharing isn't available on this device.",
+    "premiumNote": "Exporting is a Premium feature; open to everyone for now.",
+    "statement": {
+      "title": "Statement",
+      "heading": "Account Statement",
+      "fileName": "Statement",
+      "contact": "Contact",
+      "contactPlaceholder": "Select a contact",
+      "contactRequired": "Select a contact for the statement.",
+      "preview": "Statement summary",
+      "columns": {
+        "date": "Date",
+        "documentNo": "Doc no",
+        "description": "Description",
+        "debit": "Debit",
+        "credit": "Credit",
+        "balance": "Balance"
+      },
+      "opening": "Balance brought forward",
+      "totals": "Period total",
+      "periodDebit": "Total debits",
+      "periodCredit": "Total credits",
+      "closing": "Closing balance as of {{date}}",
+      "closingShort": "Closing balance",
+      "closingCaption": {
+        "debit": "Amount due from contact (Dr)",
+        "credit": "Amount owed to contact (Cr)",
+        "settled": "Account settled"
+      },
+      "empty": "No transactions in this period.",
+      "movementCount_one": "{{count}} transaction",
+      "movementCount_other": "{{count}} transactions",
+      "submit": "Create & share PDF",
+      "shareTitle": "Share statement",
+      "hint": "Pick WhatsApp on the share sheet to send it to your customer."
+    },
+    "report": {
+      "title": "Export",
+      "heading": "Period Report",
+      "fileName": "Report",
+      "format": "Format",
+      "formats": {
+        "pdf": "PDF report",
+        "excel": "Excel"
+      },
+      "formatHints": {
+        "pdf": "Summary, money in/out breakdown, expense breakdowns and account balances.",
+        "excel": "Transactions, contacts and a period summary on three sheets."
+      },
+      "submitPdf": "Create & share PDF",
+      "submitExcel": "Create & share Excel",
+      "shareTitle": "Share report",
+      "filters": "Applied filters",
+      "transactionCount_one": "{{count}} transaction will be exported",
+      "transactionCount_other": "{{count}} transactions will be exported",
+      "columns": {
+        "name": "Name",
+        "amount": "Amount",
+        "period": "Period",
+        "net": "Net",
+        "account": "Account",
+        "balance": "Balance",
+        "incomeType": "Income category",
+        "expenseType": "Expense category",
+        "count": "Count"
+      },
+      "total": "Total",
+      "typeSummary": "Summary by category",
+      "noIncome": "No money in during this period.",
+      "accountFlow": {
+        "cash": "Cash net for period",
+        "bank": "Bank net for period"
+      },
+      "accountFlowDetail": "In {{in}} · Out {{out}}"
+    },
+    "excel": {
+      "fileName": "Transactions",
+      "sheets": {
+        "transactions": "Transactions",
+        "contacts": "Contacts",
+        "summary": "Period summary"
+      },
+      "transactionColumns": {
+        "date": "Date",
+        "movementType": "Type",
+        "account": "Account",
+        "transactionType": "Category",
+        "subject": "Subject",
+        "contact": "Contact",
+        "description": "Description",
+        "documentNo": "Doc no",
+        "dueDate": "Due date",
+        "income": "Money in",
+        "expense": "Money out",
+        "amount": "Amount"
+      },
+      "contactColumns": {
+        "name": "Name",
+        "personType": "Type",
+        "role": "Contact type",
+        "status": "Status",
+        "balance": "Current balance",
+        "balanceState": "Balance status"
+      },
+      "active": "Active",
+      "passive": "Inactive",
+      "balanceState": {
+        "receivable": "Owes you",
+        "payable": "You owe",
+        "settled": "Settled"
+      },
+      "summary": {
+        "from": "From",
+        "to": "To",
+        "filters": "Filters",
+        "noFilters": "None",
+        "count": "Transactions",
+        "net": "Net (in − out)"
+      },
+      "filter": {
+        "types": "Type: {{value}}",
+        "account": "Account: {{value}}",
+        "transactionType": "Category: {{value}}",
+        "subject": "Subject: {{value}}",
+        "contact": "Contact: {{value}}",
+        "search": "Search: {{value}}"
+      }
+    }
+  },
+  "backup": {
+    "title": "Backup & restore",
+    "lastBackup": "Last backup: {{date}}",
+    "never": "No backup yet",
+    "neverShort": "None",
+    "reminderStale": "Your last backup is more than 30 days old. Make a new backup to keep your data safe.",
+    "reminderNever": "You haven't made a backup yet. Make one so you can restore your data if your phone is lost or broken.",
+    "reminderNeverHint": "Make one so you can restore your data if your phone is lost or broken.",
+    "privacyNote": "The backup file is not encrypted and contains all your records, including ID numbers. Keep it somewhere you trust.",
+    "create": {
+      "title": "Make a backup",
+      "description": "All your records, document photos and logo are saved into a single file. In the share sheet, choose iCloud Drive, Google Drive or email to keep it.",
+      "button": "Back up now",
+      "working": "Preparing backup…",
+      "shareTitle": "Save backup",
+      "failed": "Couldn't create the backup. Please try again."
+    },
+    "restore": {
+      "title": "Restore",
+      "description": "Choose a Tabulo backup (.json or .zip) you made earlier. The data on this device will be deleted and replaced with the backup.",
+      "button": "Restore from backup",
+      "working": "Reading backup…",
+      "invalidTitle": "Couldn't open backup",
+      "confirmTitle": "Restore this backup?",
+      "summaryDate": "Backup date: {{date}} {{time}}",
+      "summaryBusiness": "Business: {{name}}",
+      "summaryCounts": "{{contacts}} contacts, {{transactions}} transactions, {{attachments}} documents",
+      "confirmWarning": "Your current data will be deleted and replaced with the backup. This can't be undone.",
+      "confirm": "Restore",
+      "done": "Backup restored",
+      "failedTitle": "Restore failed",
+      "failed": "Your current data hasn't changed. Please try again."
+    }
+  },
+  "dataReset": {
+    "title": "Delete data",
+    "warning": "The data you select is permanently deleted from this phone and can’t be recovered. We recommend making a backup first.",
+    "categories": {
+      "transactions": {
+        "title": "Entries",
+        "description": "All money in, money out, credit and opening balance entries, attachments and recurring payments"
+      },
+      "contacts": {
+        "title": "Customers & suppliers",
+        "description": "All customers and suppliers, and their payment reminders"
+      },
+      "definitions": {
+        "title": "Categories and subjects",
+        "description": "Transaction categories and subjects; the defaults are restored"
+      },
+      "accounts": {
+        "title": "Accounts",
+        "description": "Cash and bank accounts; the default Cash and Bank accounts are restored"
+      },
+      "settings": {
+        "title": "Settings",
+        "description": "Theme, language, app lock, reminder time and business profile (except currency)"
+      }
+    },
+    "forcedHint": "Also deleted, because the other data you selected is linked to entries",
+    "button": "Delete selected data",
+    "firstConfirmTitle": "This data will be deleted",
+    "firstConfirmMessage": "This can’t be undone. Would you like to make a backup first?",
+    "backupFirst": "Back up first",
+    "continue": "Continue",
+    "secondConfirmTitle": "Confirm deletion",
+    "secondConfirmMessage": "To confirm, type “Delete Data” below.",
+    "typeLabel": "Type “{{phrase}}”",
+    "phrase": "Delete Data",
+    "confirm": "Delete permanently",
+    "done": "Data deleted",
+    "failedTitle": "Couldn’t delete",
+    "failed": "Nothing was deleted. Please try again."
+  },
+  "premium": {
+    "title": "Tabulo Premium",
+    "headline": "Track your business without limits",
+    "subheadline": "Unlimited contacts and accounts, chart reports, Excel/PDF, statements via WhatsApp, backups and attachments.",
+    "activeTitle": "Premium is on",
+    "activeDescription": "Every feature is unlocked. Thanks for your support!",
+    "activeBadge": "Your subscription is active",
+    "statusActive": "Active",
+    "statusFree": "Free",
+    "upgrade": "Upgrade to Premium",
+    "subscribe": "Upgrade to Premium",
+    "startTrial": "Start free trial",
+    "freeTrial": "Free trial",
+    "annual": "Yearly",
+    "monthly": "Monthly",
+    "perYear": "{{price}} / year",
+    "perMonth": "{{price}} / month",
+    "monthlyEquivalent": "About {{price}} a month",
+    "renewAnnual": "Your subscription renews automatically every year at {{price}}. Cancel anytime in your store settings; cancellation takes effect at the end of the period.",
+    "renewMonthly": "Your subscription renews automatically every month at {{price}}. Cancel anytime in your store settings; cancellation takes effect at the end of the period.",
+    "restore": "Restore purchases",
+    "restoring": "Checking…",
+    "restored": "Premium restored",
+    "restoreNoneTitle": "No purchases found",
+    "restoreNoneMessage": "We couldn't find an active Tabulo Premium subscription on this store account.",
+    "restoreFailed": "Couldn't restore purchases. Check your internet connection and try again.",
+    "unlocked": "Premium unlocked",
+    "purchaseFailed": "The purchase didn't go through. You weren't charged; please try again.",
+    "pendingTitle": "Payment pending",
+    "pendingMessage": "Premium will turn on automatically once the payment is approved.",
+    "unavailable": "Purchases aren't available right now. Please try again later.",
+    "loadFailed": "Couldn't load plans. Check your internet connection and try again.",
+    "manage": "Manage subscription",
+    "manageFailed": "Couldn't open subscription settings.",
+    "terms": "Terms of Use",
+    "privacy": "Privacy Policy",
+    "devToggle": "Premium (developer)",
+    "devAuto": "Auto",
+    "devOn": "On",
+    "devOff": "Off",
+    "devHint": "Only visible in development builds. Auto uses the real subscription status.",
+    "reason": {
+      "unlimitedContacts": "The free plan allows up to {{count}} active contacts. Get unlimited contacts with Premium, or deactivate contacts you no longer use.",
+      "unlimitedAccounts": "The free plan allows 1 active cash and 1 active bank account. Get unlimited accounts with Premium, or deactivate an account you no longer use.",
+      "charts": "Chart reports are a Premium feature.",
+      "export": "Excel and PDF export are Premium features.",
+      "whatsappStatement": "PDF statements and sending them via WhatsApp are Premium features.",
+      "backup": "Creating backups is a Premium feature. Restoring a backup you already have is always free.",
+      "attachments": "Attaching receipts and invoices is a Premium feature. Attachments you already added stay visible."
+    },
+    "features": {
+      "unlimitedContacts": {
+        "title": "Unlimited contacts",
+        "description": "As many customers and suppliers as you need"
+      },
+      "unlimitedAccounts": {
+        "title": "Unlimited cash and bank accounts",
+        "description": "See each account's balance separately"
+      },
+      "charts": {
+        "title": "Chart reports",
+        "description": "Income vs. expense chart, expenses by type and category"
+      },
+      "export": {
+        "title": "Excel and PDF",
+        "description": "Export transactions and period reports"
+      },
+      "whatsappStatement": {
+        "title": "Statements via WhatsApp",
+        "description": "Send a contact's statement as a PDF"
+      },
+      "backup": {
+        "title": "Backups",
+        "description": "Keep all your data in a single file"
+      },
+      "attachments": {
+        "title": "Attachments",
+        "description": "Photos of receipts and invoices, and PDFs"
+      }
+    },
+    "teaser": {
+      "charts": {
+        "title": "Chart reports are in Premium",
+        "description": "The income vs. expense chart, expenses by type and category, and account balances unlock with Premium."
+      },
+      "export": {
+        "title": "Exporting is in Premium",
+        "description": "PDF statements, PDF period reports and Excel export unlock with Premium."
+      }
+    },
+    "cancelledBadge": "Auto-renew is off",
+    "renewsOn": "Renews on {{date}}",
+    "endsOn": "Premium ends on {{date}}. To keep it, turn auto-renew back on in Manage subscription.",
+    "statusEnds": "Ends {{date}}"
+  },
+  "appLock": {
+    "setting": "App lock",
+    "settingHint": "Ask for Face ID, fingerprint or device passcode when opening.",
+    "timeout": "Lock after",
+    "timeoutImmediate": "Immediately",
+    "timeout1m": "1 min",
+    "timeout5m": "5 min",
+    "privacyScreen": "Hide in app switcher",
+    "privacyScreenHint": "Your balances stay hidden when switching apps.",
+    "title": "Tabulo is locked",
+    "description": "Verify it's you to continue.",
+    "failed": "Couldn't verify. Please try again.",
+    "unlock": "Unlock",
+    "prompt": "Unlock Tabulo",
+    "enablePrompt": "Verify to turn on app lock",
+    "disablePrompt": "Verify to turn off app lock",
+    "unavailableTitle": "No screen lock set up",
+    "unavailableMessage": "To use app lock, first set up Face ID, a fingerprint or a device passcode in your phone's settings."
+  },
+  "onboarding": {
+    "skip": "Skip",
+    "next": "Next",
+    "getStarted": "Get started",
+    "start": "Start",
+    "page": "Page {{current}} of {{total}}",
+    "restore": "Restore from backup",
+    "slides": {
+      "contacts": {
+        "title": "Keep track of your customers",
+        "body": "Save your customers and suppliers, and see at a glance who owes what."
+      },
+      "accounts": {
+        "title": "See your cash and bank",
+        "body": "Record payments in and out; your cash and bank balances update on their own."
+      },
+      "reminders": {
+        "title": "Get reminders",
+        "body": "Never miss rent, bills or a payment you're owed — your phone reminds you when it's due."
+      }
+    },
+    "setup": {
+      "title": "Tell us about your business",
+      "description": "You can change these later in Settings.",
+      "businessName": "Business name (optional)",
+      "businessNamePlaceholder": "e.g. Smith & Co.",
+      "businessNameHint": "Shown at the top of PDF statements. Your data stays on this device."
+    }
+  }
+}

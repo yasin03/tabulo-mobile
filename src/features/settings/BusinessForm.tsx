@@ -16,6 +16,7 @@ import {
   type BusinessFormOutput,
   type BusinessFormValues,
 } from '@/core/forms/business';
+import { regionFieldKeys, usesTurkishRules } from '@/core/country';
 import { districtsOf, PROVINCES } from '@/core/turkeyRegions';
 import { callingCode } from '@/core/validation';
 import { businessProfileRepo } from '@/db';
@@ -45,8 +46,9 @@ export function BusinessForm({ initialValues, logoUri }: BusinessFormProps) {
   const { t } = useTranslation();
   const { toast } = useToast();
   const colors = useColors();
-  const { language, phoneCountry } = useMoney();
-  const turkishRules = language === 'tr';
+  const { phoneCountry, country } = useMoney();
+  const turkishRules = usesTurkishRules(country);
+  const fieldKeys = regionFieldKeys(country);
 
   const schema = useMemo(
     () => createBusinessFormSchema({ phoneCountry, turkishRules }),
@@ -240,7 +242,7 @@ export function BusinessForm({ initialValues, logoUri }: BusinessFormProps) {
                 field.ref(node);
                 taxNumberRef.current = node;
               }}
-              label={t(turkishRules ? 'contactForm.taxNumber' : 'contactForm.taxNumberIntl')}
+              label={t(fieldKeys.taxNumber)}
               value={field.value}
               onChangeText={field.onChange}
               onBlur={field.onBlur}
@@ -330,7 +332,7 @@ export function BusinessForm({ initialValues, logoUri }: BusinessFormProps) {
               name="district"
               render={({ field }) => (
                 <FormField
-                  label={t('contactForm.districtIntl')}
+                  label={t(fieldKeys.district)}
                   value={field.value}
                   onChangeText={field.onChange}
                   onBlur={field.onBlur}

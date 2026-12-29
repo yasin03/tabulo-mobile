@@ -2,7 +2,7 @@
 
 export const FREE_LIMITS = {
   /** Aynı anda en fazla aktif cari. Pasif cariler sayılmaz. */
-  activeContacts: 10,
+  activeContacts: 5,
   cashAccounts: 1,
   bankAccounts: 1,
 } as const;

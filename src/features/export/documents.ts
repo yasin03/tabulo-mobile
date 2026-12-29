@@ -3,6 +3,7 @@
 import type { TFunction } from 'i18next';
 
 import { formatDate, type DateRange } from '@/core/dates';
+import { regionFieldKeys, type Country } from '@/core/country';
 import type { Language } from '@/core/i18n';
 import { formatMoney, formatSignedMoney, type Currency } from '@/core/money';
 import {
@@ -18,7 +19,7 @@ import {
   statementPeriod,
   type StatementRange,
 } from '@/core/statement';
-import { defaultPhoneCountry, formatPhone } from '@/core/validation';
+import { formatPhone } from '@/core/validation';
 import type { BusinessProfile, Contact } from '@/db';
 import type {
   AccountTypeFlow,
@@ -35,6 +36,8 @@ export interface FormatContext {
   t: TFunction;
   language: Language;
   currency: Currency;
+  /** İşletme ülkesi: kimlik / vergi / adres etiketleri ve "+" olmadan yazılmış telefonlar. */
+  country: Country;
   /** `formatLocale` çıktısı (tr-TR, en-GB, en-US). */
   locale: string;
   today: string;
@@ -48,12 +51,12 @@ function money(ctx: FormatContext, minor: number) {
   return formatMoney(minor, { currency: ctx.currency, language: ctx.language });
 }
 
-/** Türkiye ayarında (dil `tr`) TC / Vergi No; İngilizcede Tax ID / Company-VAT No (Faz 2 kararı). */
+/** İşletme ülkesine göre: Türkiye TC / Vergi No, İngiltere UTR / VAT, ABD Tax ID / EIN. */
 function identityLabels(ctx: FormatContext) {
-  const intl = ctx.language !== 'tr';
+  const keys = regionFieldKeys(ctx.country);
   return {
-    nationalId: ctx.t(intl ? 'contactForm.nationalIdIntl' : 'contactForm.nationalId'),
-    taxNumber: ctx.t(intl ? 'contactForm.taxNumberIntl' : 'contactForm.taxNumber'),
+    nationalId: ctx.t(keys.nationalId),
+    taxNumber: ctx.t(keys.taxNumber),
     taxOffice: ctx.t('contactForm.taxOffice'),
   };
 }
@@ -70,7 +73,7 @@ function businessHeader(
   logoDataUri: string | null,
 ): BusinessHeader {
   const ids = identityLabels(ctx);
-  const country = defaultPhoneCountry(ctx.currency);
+  const { country } = ctx;
   return {
     name: profile.name,
     logoDataUri,
@@ -128,7 +131,7 @@ export function statementHtml(input: StatementInput, ctx: FormatContext): string
   const statement = buildStatement(input.transactions, input.range);
   const period = statementPeriod(input.transactions, input.range, ctx.today);
   const ids = identityLabels(ctx);
-  const country = defaultPhoneCountry(ctx.currency);
+  const { country } = ctx;
 
   const balanceCell = (minor: number) => ({
     text: statementBalanceText(minor, ctx),

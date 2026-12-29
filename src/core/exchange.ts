@@ -3,7 +3,7 @@
 // Kur milyonda bir hassasiyetle tam sayı olarak tutulur; çarpma/bölme BigInt ile yapılır (float yok).
 
 import type { Language } from './i18n';
-import { formatLocale, MAX_AMOUNT_MINOR, type Currency } from './money';
+import { MAX_AMOUNT_MINOR, numberLocale, type Currency } from './money';
 
 /** Kurun ondalık hassasiyeti: 6 basamak. */
 export const RATE_SCALE = 1_000_000;
@@ -62,8 +62,8 @@ export function formatRateForInput(micro: number, language: Language): string {
 }
 
 /** Ekranda kur: `49,553` (TR) / `49.553` (EN), en fazla 6 ondalık. */
-export function formatRate(micro: number, language: Language, currency: Currency): string {
-  return new Intl.NumberFormat(formatLocale(language, currency), {
+export function formatRate(micro: number, language: Language): string {
+  return new Intl.NumberFormat(numberLocale(language), {
     minimumFractionDigits: 2,
     maximumFractionDigits: 6,
   }).format(micro / RATE_SCALE);

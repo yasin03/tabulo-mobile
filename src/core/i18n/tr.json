@@ -108,6 +108,7 @@
     "business": "İşletme",
     "businessProfile": "İşletme profili",
     "currency": "Para birimi",
+    "country": "Ülke",
     "definitions": "Tanımlar",
     "accounts": "Hesaplar",
     "transactionTypes": "İşlem türleri",
@@ -223,6 +224,7 @@
     },
     "dateInvalid": "Geçerli bir tarih seçin.",
     "ibanInvalid": "Geçerli bir IBAN girin.",
+    "bankRefInvalid": "Banka bilgisi yalnızca harf, rakam, boşluk ve tire içerebilir.",
     "intervalInvalid": "1 ile 12 arasında olmalı.",
     "endBeforeStart": "Bitiş tarihi başlangıçtan önce olamaz.",
     "timeInvalid": "Geçerli bir saat seçin.",
@@ -285,9 +287,11 @@
     "name": "Ad Soyad",
     "companyName": "Unvan",
     "nationalId": "TC Kimlik No",
-    "nationalIdIntl": "Tax ID",
+    "nationalIdGB": "UTR",
+    "nationalIdUS": "Vergi kimlik no",
     "taxNumber": "Vergi No",
-    "taxNumberIntl": "Company / VAT No",
+    "taxNumberGB": "Şirket / VAT No",
+    "taxNumberUS": "EIN",
     "taxOffice": "Vergi Dairesi",
     "contactSection": "İletişim",
     "phone": "Telefon",
@@ -297,7 +301,8 @@
     "city": "İl",
     "district": "İlçe",
     "cityIntl": "Şehir",
-    "districtIntl": "İlçe / Eyalet",
+    "districtGB": "County / Bölge",
+    "districtUS": "Eyalet",
     "selectCity": "İl seçin",
     "selectDistrict": "İlçe seçin",
     "selectCityFirst": "Önce il seçin",
@@ -558,6 +563,16 @@
       "tooManyDecimals": "Virgülden sonra en fazla 6 basamak girilebilir."
     }
   },
+  "country": {
+    "names": {
+      "TR": "Türkiye",
+      "GB": "Birleşik Krallık",
+      "US": "Amerika Birleşik Devletleri"
+    },
+    "hint": "İşletmenizin ülkesi. Vergi ve kimlik alanları, adres (il/ilçe listesi veya serbest metin), banka bilgisi (IBAN, sort code, routing) ve ülke kodu olmadan yazılan telefonlar buna göre çalışır. Dil ve para biriminden bağımsızdır.",
+    "onboardingHint": "Vergi, adres ve banka alanları buna göre.",
+    "saved": "Ülke kaydedildi"
+  },
   "definitions": {
     "add": "Ekle",
     "name": "Ad",
@@ -591,6 +606,9 @@
     "bankName": "Banka adı",
     "iban": "IBAN",
     "ibanHint": "İsteğe bağlı. Ekstrede gösterilebilir.",
+    "bankRefGb": "Sort code ve hesap no / IBAN",
+    "bankRefUs": "Routing ve hesap no",
+    "bankRefHint": "İsteğe bağlı.",
     "openingBalance": "Açılış bakiyesi",
     "openingHint": "Uygulamayı kullanmaya başladığınızda hesapta bulunan tutar.",
     "deleteBlocked": {

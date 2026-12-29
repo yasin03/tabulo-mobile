@@ -1,5 +1,6 @@
 import {
-  defaultPhoneCountry,
+  bankRefKind,
+  formatBankRef,
   formatIban,
   formatPhone,
   isValidIban,
@@ -94,12 +95,6 @@ describe('normalizePhone', () => {
     expect(normalizePhone('0532-ABC', 'TR')).toBeNull();
     expect(normalizePhone('+90+532', 'TR')).toBeNull();
   });
-
-  it('varsayılan ülke para biriminden', () => {
-    expect(defaultPhoneCountry('TRY')).toBe('TR');
-    expect(defaultPhoneCountry('GBP')).toBe('GB');
-    expect(defaultPhoneCountry('USD')).toBe('US');
-  });
 });
 
 describe('isIsoDate', () => {
@@ -144,5 +139,19 @@ describe('IBAN', () => {
   it('gösterim ve normalleştirme', () => {
     expect(normalizeIban(' tr33 0006 ')).toBe('TR330006');
     expect(formatIban('TR330006100519786457841326')).toBe('TR33 0006 1005 1978 6457 8413 26');
+  });
+});
+
+describe('banka bilgisi türü', () => {
+  it('işletme ülkesine göre: Türkiye IBAN, İngiltere gb, ABD us', () => {
+    expect(bankRefKind('TR')).toBe('iban');
+    expect(bankRefKind('GB')).toBe('gb');
+    expect(bankRefKind('US')).toBe('us');
+  });
+
+  it('gösterim: IBAN gruplanır, sort code / routing olduğu gibi', () => {
+    expect(formatBankRef('GB29NWBK60161331926819')).toBe('GB29 NWBK 6016 1331 9268 19');
+    expect(formatBankRef('20-00-00 12345678')).toBe('20-00-00 12345678');
+    expect(formatBankRef('021000021 123456789')).toBe('021000021 123456789');
   });
 });

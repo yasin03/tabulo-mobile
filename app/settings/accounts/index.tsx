@@ -21,7 +21,7 @@ import { ActionSheet, type ActionSheetItem } from '@/components/ui/ActionSheet';
 import { AppText } from '@/components/ui/AppText';
 import { MoneyText } from '@/components/ui/MoneyText';
 import { SwipeableRow } from '@/components/ui/SwipeableRow';
-import { formatIban } from '@/core/validation';
+import { formatBankRef } from '@/core/validation';
 import { accountsRepo } from '@/db';
 import type { AccountWithBalance } from '@/db/repositories';
 import { useLiveQuery } from '@/db/useLiveQuery';
@@ -119,7 +119,7 @@ export default function AccountsScreen() {
           const Icon = item.type === 'bank' ? Landmark : Wallet;
           const subtitle =
             item.type === 'bank'
-              ? [item.bankName, item.iban ? formatIban(item.iban) : null]
+              ? [item.bankName, item.iban ? formatBankRef(item.iban) : null]
                   .filter(Boolean)
                   .join(' · ') || t('accountTypes.bank')
               : t('accountTypes.cash');

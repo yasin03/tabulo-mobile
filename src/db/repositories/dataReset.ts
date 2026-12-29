@@ -17,7 +17,7 @@ import {
   transactions,
   transactionTypes,
 } from '../schema';
-import { insertSeedAccounts, insertSeedDefinitions } from '../seed';
+import { ensureProfileCountry, insertSeedAccounts, insertSeedDefinitions } from '../seed';
 import type { Db } from '../types';
 
 export function createDataResetRepo(db: Db) {
@@ -40,6 +40,8 @@ export function createDataResetRepo(db: Db) {
       const has = (category: DataCategory) => categories.includes(category);
 
       db.transaction((tx) => {
+        // Yeniden eklenen hazır kayıtların adı işletme ülkesine göre (ABD / İngiltere İngilizcesi).
+        const seed = { ...options, country: ensureProfileCountry(tx, options.language) };
         if (has('transactions')) {
           tx.delete(attachments).run();
           tx.update(reminders).set({ transactionId: null }).run();
@@ -53,11 +55,11 @@ export function createDataResetRepo(db: Db) {
         if (has('definitions')) {
           tx.delete(transactionTypes).run();
           tx.delete(subjects).run();
-          insertSeedDefinitions(tx, options.language);
+          insertSeedDefinitions(tx, seed);
         }
         if (has('accounts')) {
           tx.delete(accounts).run();
-          insertSeedAccounts(tx, options);
+          insertSeedAccounts(tx, seed);
         }
         if (has('settings')) {
           tx.update(businessProfile)

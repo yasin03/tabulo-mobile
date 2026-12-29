@@ -3,8 +3,9 @@
 
 import { and, eq, inArray, ne } from 'drizzle-orm';
 
-import { resources, SUPPORTED_LANGUAGES, type Language } from '@/core/i18n';
-import type { Currency } from '@/core/money';
+import { resources, TRANSLATION_LOCALES, translationLocale, type Language } from '@/core/i18n';
+import { isCountry, legacyCountry, type Country } from '@/core/country';
+import { DEFAULT_CURRENCY, isCurrency, type Currency } from '@/core/money';
 
 import {
   accounts,
@@ -58,6 +59,8 @@ export const DEFAULT_PROFILE_ID = 'default';
 export interface SeedOptions {
   language: Language;
   currency: Currency;
+  /** İşletme ülkesi; verilmezse dil + para biriminden (`legacyCountry`). */
+  country?: Country;
 }
 
 /**
@@ -65,7 +68,9 @@ export interface SeedOptions {
  * Tek transaction içinde çalışır; yarıda kalırsa hiçbiri eklenmez.
  * @returns Bu çağrıda ekleme yapıldıysa `true`.
  */
-export function seedDatabase(db: Db, { language, currency }: SeedOptions): boolean {
+export function seedDatabase(db: Db, options: SeedOptions): boolean {
+  const { language, currency } = options;
+  const country = options.country ?? legacyCountry(language, currency);
   return db.transaction((tx) => {
     const existing = tx
       .select({ id: businessProfile.id })
@@ -74,16 +79,17 @@ export function seedDatabase(db: Db, { language, currency }: SeedOptions): boole
       .all()[0];
     if (existing) return false;
 
-    tx.insert(businessProfile).values({ id: DEFAULT_PROFILE_ID, currency }).run();
-    insertSeedAccounts(tx, { language, currency });
-    insertSeedDefinitions(tx, language);
+    tx.insert(businessProfile).values({ id: DEFAULT_PROFILE_ID, currency, country }).run();
+    insertSeedAccounts(tx, { language, currency, country });
+    insertSeedDefinitions(tx, { language, currency, country });
     return true;
   });
 }
 
 /** Varsayılan hesaplar (Kasa + Banka). Verileri silme ekranı hesaplar silinince de çağırır. */
-export function insertSeedAccounts(db: DbOrTx, { language, currency }: SeedOptions) {
-  const names = resources[language].translation.seed;
+export function insertSeedAccounts(db: DbOrTx, options: SeedOptions) {
+  const { currency } = options;
+  const names = seedNames(options);
   db.insert(accounts)
     .values(
       SEED_ACCOUNTS.map((account, i) => ({
@@ -97,8 +103,8 @@ export function insertSeedAccounts(db: DbOrTx, { language, currency }: SeedOptio
 }
 
 /** Varsayılan işlem türleri ve konular. Verileri silme ekranı tanımlar silinince de çağırır. */
-export function insertSeedDefinitions(db: DbOrTx, language: Language) {
-  const names = resources[language].translation.seed;
+export function insertSeedDefinitions(db: DbOrTx, options: SeedOptions) {
+  const names = seedNames(options);
   const orderByDirection = { income: 0, expense: 0 };
   db.insert(transactionTypes)
     .values(
@@ -122,24 +128,60 @@ export function insertSeedDefinitions(db: DbOrTx, language: Language) {
     .run();
 }
 
-/** Bir hazır kaydın tüm dillerdeki varsayılan adları. */
+/** Hazır kayıt adları: Türkçe, ABD veya İngiltere İngilizcesi (işletme ülkesine göre). */
+function seedNames({ language, currency, country }: SeedOptions): SeedTranslations {
+  const locale = translationLocale(language, country ?? legacyCountry(language, currency));
+  return resources[locale].translation.seed;
+}
+
+/** Bir hazır kaydın tüm çeviri dosyalarındaki (tr, en-US, en-GB) varsayılan adları. */
 export function namesInAllLanguages<G extends keyof SeedTranslations>(
   group: G,
   key: keyof SeedTranslations[G],
 ): string[] {
-  return SUPPORTED_LANGUAGES.map(
-    (language) => resources[language].translation.seed[group][key] as string,
-  );
+  return [
+    ...new Set(
+      TRANSLATION_LOCALES.map((locale) => resources[locale].translation.seed[group][key] as string),
+    ),
+  ];
 }
 
 /**
- * Hazır kayıtların adlarını verilen dile çevirir (dil değişince ve her açılışta çalışır).
+ * İşletme profilinin ülkesi. Sütun boşsa (ülke ayarından önce kurulmuş uygulama veya eski yedek)
+ * bugünkü davranıştan türetilir ve yazılır: Türkçe → Türkiye, İngilizcede para birimine göre.
+ */
+export function ensureProfileCountry(db: DbOrTx, language: Language): Country {
+  const row = db
+    .select({ currency: businessProfile.currency, country: businessProfile.country })
+    .from(businessProfile)
+    .where(eq(businessProfile.id, DEFAULT_PROFILE_ID))
+    .all()[0];
+  if (!row) return legacyCountry(language, DEFAULT_CURRENCY);
+  if (isCountry(row.country)) return row.country;
+  const country = legacyCountry(
+    language,
+    isCurrency(row.currency) ? row.currency : DEFAULT_CURRENCY,
+  );
+  db.update(businessProfile)
+    .set({ country })
+    .where(eq(businessProfile.id, DEFAULT_PROFILE_ID))
+    .run();
+  return country;
+}
+
+/**
+ * Hazır kayıtların adlarını verilen dile çevirir (dil veya ülke değişince ve her açılışta).
+ * İngilizcede ABD / İngiltere adı işletme ülkesinden seçilir.
  * Yalnızca adı hâlâ herhangi bir dildeki varsayılan ad olan kayıtlar değişir;
  * kullanıcının yeniden adlandırdığı kayıtlara dokunulmaz.
  * @returns Yeniden adlandırılan kayıt sayısı.
  */
 export function localizeSeedRecords(db: Db, language: Language): number {
-  const names = resources[language].translation.seed;
+  const names = seedNames({
+    language,
+    currency: DEFAULT_CURRENCY,
+    country: ensureProfileCountry(db, language),
+  });
   let changed = 0;
 
   db.transaction((tx) => {

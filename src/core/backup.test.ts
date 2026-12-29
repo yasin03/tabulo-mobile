@@ -82,6 +82,16 @@ describe('parseBackup', () => {
     ]);
   });
 
+  it('sürüm 2 yedeğini yükseltir: işletme ülkesi boş (geri yüklemeden sonra türetilir)', () => {
+    const tables = emptyTables();
+    const { country: _, ...profile } = tables.business_profile![0]!;
+    tables.business_profile = [profile];
+    const parsed = parseBackup(JSON.stringify(backup({ schemaVersion: 2, tables })));
+    expect(parsed.tables.business_profile![0]).toEqual(
+      expect.objectContaining({ id: 'default', country: null }),
+    );
+  });
+
   it('JSON olmayan veya başka uygulamanın dosyasını reddeder', () => {
     expectIssue('merhaba', 'backupInvalid');
     expectIssue('[]', 'backupInvalid');

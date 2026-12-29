@@ -14,6 +14,7 @@ import {
   SEED_ACCOUNT_KEYS,
   SEED_SUBJECT_KEYS,
   SEED_TRANSACTION_TYPE_KEYS,
+  ensureProfileCountry,
   localizeSeedRecords,
   seedDatabase,
 } from './seed';
@@ -137,8 +138,9 @@ describe('localizeSeedRecords', () => {
     const expenses = (await repos.transactionTypesRepo.list({ direction: 'expense' })).map(
       (t) => t.name,
     );
-    expect(expenses).toContain('Payroll Taxes');
-    expect(expenses).toContain('Natural Gas');
+    // Ülke Türkiye: İngilizce adlar İngiltere sürümünden (ABD dışı).
+    expect(expenses).toContain('PAYE & NI');
+    expect(expenses).toContain('Gas');
 
     // Geri Türkçeye; tekrar çalıştırmak bir şey değiştirmez.
     localizeSeedRecords(db, 'tr');
@@ -153,5 +155,79 @@ describe('localizeSeedRecords', () => {
       'Ofis',
       'Diğer',
     ]);
+  });
+});
+
+describe('İngilizce adlar işletme ülkesine göre (en-US / en-GB)', () => {
+  it('ülke verilmezse para biriminden: USD → ABD, GBP → İngiltere adları', () => {
+    const us = createTestDb();
+    seedDatabase(us, { language: 'en', currency: 'USD' });
+    const gb = createTestDb();
+    seedDatabase(gb, { language: 'en', currency: 'GBP' });
+
+    const expenseNames = (db: ReturnType<typeof createTestDb>) =>
+      db
+        .select()
+        .from(transactionTypes)
+        .all()
+        .filter((t) => t.direction === 'expense')
+        .map((t) => t.name);
+    expect(expenseNames(us)).toEqual(expect.arrayContaining(['Payroll', 'Payroll Taxes', 'Meals']));
+    expect(expenseNames(gb)).toEqual(
+      expect.arrayContaining(['Wages', 'PAYE & NI', 'Food & Drink']),
+    );
+  });
+
+  it('ülke değişince ABD ↔ İngiltere adlarına çevrilir, yeniden adlandırılana dokunulmaz', async () => {
+    const db = createTestDb();
+    seedDatabase(db, { language: 'en', currency: 'USD' });
+    const repos = createRepositories(db);
+    const types = await repos.transactionTypesRepo.list({ direction: 'expense' });
+    const meals = types.find((t) => t.name === 'Meals')!;
+    await repos.transactionTypesRepo.rename(meals.id, 'Lunches');
+
+    db.update(businessProfile).set({ country: 'GB' }).run();
+    expect(localizeSeedRecords(db, 'en')).toBeGreaterThan(0);
+    const gbNames = (await repos.transactionTypesRepo.list({ direction: 'expense' })).map(
+      (t) => t.name,
+    );
+    expect(gbNames).toEqual(expect.arrayContaining(['Wages', 'PAYE & NI', 'Lunches']));
+    expect(gbNames).not.toContain('Food & Drink');
+
+    db.update(businessProfile).set({ country: 'US' }).run();
+    localizeSeedRecords(db, 'en');
+    expect(localizeSeedRecords(db, 'en')).toBe(0);
+    const usNames = (await repos.transactionTypesRepo.list({ direction: 'expense' })).map(
+      (t) => t.name,
+    );
+    expect(usNames).toEqual(expect.arrayContaining(['Payroll', 'Payroll Taxes', 'Lunches']));
+  });
+});
+
+describe('ensureProfileCountry', () => {
+  it('ülke boşsa eski davranıştan türetip yazar: Türkçe → TR, İngilizcede para birimine göre', () => {
+    const cases = [
+      ['tr', 'GBP', 'TR'],
+      ['en', 'USD', 'US'],
+      ['en', 'GBP', 'GB'],
+      ['en', 'TRY', 'TR'],
+    ] as const;
+    for (const [language, currency, expected] of cases) {
+      const db = createTestDb();
+      seedDatabase(db, { language: 'tr', currency });
+      db.update(businessProfile).set({ country: null }).run();
+      expect(ensureProfileCountry(db, language)).toBe(expected);
+      expect(db.select().from(businessProfile).all()[0]?.country).toBe(expected);
+      // Bir kez yazıldıktan sonra dil değişse de ülke değişmez.
+      expect(ensureProfileCountry(db, language === 'tr' ? 'en' : 'tr')).toBe(expected);
+    }
+  });
+
+  it('yeni kurulum cihaz ülkesiyle başlar; para biriminden bağımsız', () => {
+    const db = createTestDb();
+    seedDatabase(db, { language: 'tr', currency: 'GBP', country: 'TR' });
+    expect(db.select().from(businessProfile).all()[0]).toEqual(
+      expect.objectContaining({ currency: 'GBP', country: 'TR' }),
+    );
   });
 });

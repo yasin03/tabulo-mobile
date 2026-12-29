@@ -136,6 +136,7 @@ function RootStack() {
       <Stack.Screen name="due-receivables" options={{ title: t('home.dueReceivables') }} />
       <Stack.Screen name="settings/business" options={{ title: t('settings.businessProfile') }} />
       <Stack.Screen name="settings/currency" options={{ title: t('settings.currency') }} />
+      <Stack.Screen name="settings/country" options={{ title: t('settings.country') }} />
       <Stack.Screen name="settings/accounts/index" options={{ title: t('settings.accounts') }} />
       <Stack.Screen name="settings/accounts/new" options={{ title: t('accounts.newTitle') }} />
       <Stack.Screen name="settings/accounts/[id]" options={{ title: t('accounts.editTitle') }} />

@@ -74,6 +74,8 @@ export const businessProfile = sqliteTable('business_profile', {
   taxOffice: text('tax_office'), // Vergi dairesi
   logoUri: text('logo_uri'), // Logo dosyası
   currency: text('currency').notNull().default('TRY'), // Para birimi: TRY, GBP, USD
+  // İşletme ülkesi: TR, GB, US (ülkeye özgü kurallar, src/core/country.ts). Boşsa açılışta türetilip yazılır.
+  country: text('country'),
   ...timestamps,
 });
 

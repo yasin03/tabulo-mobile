@@ -2,6 +2,7 @@ import { eq, ne, sql } from 'drizzle-orm';
 
 import { DomainError } from '@/core/errors';
 import { convertMinor, exceedsMaxAmount, type ExchangeRate } from '@/core/exchange';
+import type { Country } from '@/core/country';
 import type { Currency } from '@/core/money';
 
 import { accounts, businessProfile, recurringPayments, transactions } from '../schema';
@@ -113,6 +114,14 @@ export function createBusinessProfileRepo(db: Db) {
           .where(eq(businessProfile.id, DEFAULT_PROFILE_ID))
           .run();
       });
+    },
+
+    /** İşletme ülkesi: yalnızca kuralları değiştirir (etiketler, doğrulama); kayıtlı veriye dokunmaz. */
+    async setCountry(country: Country): Promise<void> {
+      db.update(businessProfile)
+        .set({ country })
+        .where(eq(businessProfile.id, DEFAULT_PROFILE_ID))
+        .run();
     },
 
     async update(input: BusinessProfileInput): Promise<void> {

@@ -47,7 +47,7 @@ export default function CurrencyScreen() {
   const { toast } = useToast();
   const colors = useColors();
   const insets = useSafeAreaInsets();
-  const { currency: current, language } = useMoney();
+  const { currency: current, language, country } = useMoney();
   const { data: needsConversion } = useLiveQuery(needsConversionQuery);
 
   const [target, setTarget] = useState<Currency>(current);
@@ -113,7 +113,7 @@ export default function CurrencyScreen() {
     Alert.alert(
       t('currency.confirmTitle'),
       t('currency.confirmMessage', {
-        rate: `1 ${rate.base} = ${formatRate(rate.micro, language, target)} ${rate.quote}`,
+        rate: `1 ${rate.base} = ${formatRate(rate.micro, language)} ${rate.quote}`,
       }),
       [
         { text: t('common.cancel'), style: 'cancel' },
@@ -216,7 +216,7 @@ export default function CurrencyScreen() {
             ) : rateDate ? (
               <AppText className="text-[12px] leading-[17px] text-muted">
                 {t('currency.rateSource', {
-                  date: formatDate(rateDate, formatLocale(language, current), 'full'),
+                  date: formatDate(rateDate, formatLocale(language, country), 'full'),
                 })}
               </AppText>
             ) : null}

@@ -18,10 +18,12 @@ import { AppText } from '@/components/ui/AppText';
 import { FormField } from '@/components/ui/FormField';
 import { FormScreen } from '@/components/ui/FormScreen';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
+import { COUNTRY_CURRENCY, type Country } from '@/core/country';
 import type { Language } from '@/core/i18n';
 import { CURRENCIES, CURRENCY_SYMBOLS, type Currency } from '@/core/money';
 import { businessProfileRepo } from '@/db';
-import { useMoney } from '@/lib/business';
+import { CountryList } from '@/features/settings/CountryList';
+import { useCountry, useMoney } from '@/lib/business';
 import { cn } from '@/lib/cn';
 import { errorMessage } from '@/lib/errors';
 import { track } from '@/lib/analytics';
@@ -150,13 +152,26 @@ function Setup({ onBack }: { onBack: () => void }) {
   const language = usePreferences((s) => s.language) ?? resolveLanguage();
   const setLanguage = usePreferences((s) => s.setLanguage);
   const completeOnboarding = usePreferences((s) => s.completeOnboarding);
+  const savedCountry = useCountry();
   const [currency, setCurrency] = useState<Currency>(savedCurrency);
+  const [country, setCountry] = useState<Country>(savedCountry);
+  // Para birimi elle seçilmediyse ülkeyle birlikte önerilir (Türkiye → TRY…); sonra ayrıdır.
+  const [currencyTouched, setCurrencyTouched] = useState(false);
+  const chooseCountry = (next: Country) => {
+    setCountry(next);
+    if (!currencyTouched) setCurrency(COUNTRY_CURRENCY[next]);
+  };
+  const chooseCurrency = (next: Currency) => {
+    setCurrency(next);
+    setCurrencyTouched(true);
+  };
   const [name, setName] = useState('');
   const [isSaving, setSaving] = useState(false);
 
   const save = async () => {
     // Henüz tutarlı kayıt yok: para birimi kur gerektirmeden değişir.
     if (currency !== savedCurrency) await businessProfileRepo.changeCurrency(currency, null);
+    if (country !== savedCountry) await businessProfileRepo.setCountry(country);
     if (name.trim()) await businessProfileRepo.update({ name: name.trim() });
     // Dil seçilmediyse cihaz dili; açıkça kaydedilir ki sonradan cihaz dili değişince uygulama dili kaymasın.
     setLanguage(language);
@@ -169,7 +184,7 @@ function Setup({ onBack }: { onBack: () => void }) {
     try {
       await save();
       // `then` yalnızca "Yedekten geri yükle"den gelir (geri yüklemenin yapılıp yapılmadığı ayrıca bilinmez).
-      track('onboarding_completed', { language, chose_restore: !!then });
+      track('onboarding_completed', { language, country, chose_restore: !!then });
       haptics.success();
       router.replace('/');
       then?.();
@@ -227,6 +242,16 @@ function Setup({ onBack }: { onBack: () => void }) {
 
         <View className="gap-2">
           <AppText weight="semibold" className="text-[13px] text-muted">
+            {t('settings.country')}
+          </AppText>
+          <CountryList value={country} onChange={chooseCountry} />
+          <AppText className="text-[13px] leading-[19px] text-muted">
+            {t('country.onboardingHint')}
+          </AppText>
+        </View>
+
+        <View className="gap-2">
+          <AppText weight="semibold" className="text-[13px] text-muted">
             {t('settings.currency')}
           </AppText>
           <View
@@ -240,7 +265,7 @@ function Setup({ onBack }: { onBack: () => void }) {
                   key={code}
                   accessibilityRole="radio"
                   accessibilityState={{ checked: selected }}
-                  onPress={() => setCurrency(code)}
+                  onPress={() => chooseCurrency(code)}
                   className={cn(
                     'min-h-14 flex-row items-center gap-3 px-4 py-3 active:bg-surface-secondary',
                     i > 0 && 'border-t border-separator',

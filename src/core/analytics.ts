@@ -31,7 +31,7 @@ type PurchaseProps = { package: AnalyticsPackage };
 
 export interface AnalyticsEvents {
   app_open: { cold_start: boolean };
-  onboarding_completed: { language: string; chose_restore: boolean };
+  onboarding_completed: { language: string; country: string; chose_restore: boolean };
   first_entry_added: { movement_type: MovementType };
   first_client_added: { contact_type: ContactRole };
   reminder_created: Record<string, never>;

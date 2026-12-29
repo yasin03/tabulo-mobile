@@ -18,6 +18,7 @@ import {
   type ContactFormOutput,
   type ContactFormValues,
 } from '@/core/forms/contact';
+import { regionFieldKeys, usesTurkishRules } from '@/core/country';
 import { districtsOf, PROVINCES } from '@/core/turkeyRegions';
 import { callingCode } from '@/core/validation';
 import { contactsRepo } from '@/db';
@@ -40,11 +41,12 @@ type ContactFormProps =
 export function ContactForm({ mode, contactId, initialValues }: ContactFormProps) {
   const { t } = useTranslation();
   const { toast } = useToast();
-  const { language, phoneCountry } = useMoney();
+  const { language, phoneCountry, country } = useMoney();
   const ensureCanActivate = useContactLimit();
   const isNew = mode === 'new';
   // TC / Vergi No doğrulaması, il-ilçe listesi ve etiketler yalnızca Türkiye ayarında (6.2).
-  const turkishRules = language === 'tr';
+  const turkishRules = usesTurkishRules(country);
+  const fieldKeys = regionFieldKeys(country);
 
   const schema = useMemo(
     () =>
@@ -152,7 +154,7 @@ export function ContactForm({ mode, contactId, initialValues }: ContactFormProps
                 field.ref(node);
                 idRef.current = node;
               }}
-              label={t(turkishRules ? 'contactForm.nationalId' : 'contactForm.nationalIdIntl')}
+              label={t(fieldKeys.nationalId)}
               value={field.value}
               onChangeText={field.onChange}
               onBlur={field.onBlur}
@@ -177,7 +179,7 @@ export function ContactForm({ mode, contactId, initialValues }: ContactFormProps
                   field.ref(node);
                   idRef.current = node;
                 }}
-                label={t(turkishRules ? 'contactForm.taxNumber' : 'contactForm.taxNumberIntl')}
+                label={t(fieldKeys.taxNumber)}
                 value={field.value}
                 onChangeText={field.onChange}
                 onBlur={field.onBlur}
@@ -355,7 +357,7 @@ export function ContactForm({ mode, contactId, initialValues }: ContactFormProps
               render={({ field }) => (
                 <FormField
                   ref={districtRef}
-                  label={t('contactForm.districtIntl')}
+                  label={t(fieldKeys.district)}
                   value={field.value}
                   onChangeText={field.onChange}
                   onBlur={field.onBlur}

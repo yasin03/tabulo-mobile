@@ -5,12 +5,12 @@ import { daysBetween, formatDate, toIsoDate, type DateStyle } from '@/core/dates
 import { formatLocale } from '@/core/money';
 import { useMoney } from '@/lib/business';
 
-/** Tarih biçimlendirme: uygulama dili + işletme para birimi (EN'de UK / US biçimi). */
+/** Tarih biçimlendirme: uygulama dili + işletme ülkesi (EN'de UK / US biçimi). */
 export function useDates() {
   const { t } = useTranslation();
-  const { language, currency } = useMoney();
+  const { language, country } = useMoney();
   return useMemo(() => {
-    const locale = formatLocale(language, currency);
+    const locale = formatLocale(language, country);
     const format = (iso: string, style: DateStyle) => formatDate(iso, locale, style);
     return {
       locale,
@@ -23,5 +23,5 @@ export function useDates() {
         return format(iso, 'dayMonth');
       },
     };
-  }, [language, currency, t]);
+  }, [language, country, t]);
 }

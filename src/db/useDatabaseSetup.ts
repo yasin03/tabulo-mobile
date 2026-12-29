@@ -1,19 +1,24 @@
 import { useMigrations } from 'drizzle-orm/expo-sqlite/migrator';
 import { useEffect, useState } from 'react';
 
-import { isSupportedLanguage } from '@/core/i18n';
-import i18n, { deviceCurrency, resolveLanguage } from '@/lib/i18n';
+import { languageOfLocale } from '@/core/i18n';
+import i18n, {
+  deviceCountry,
+  deviceCurrency,
+  resolveLanguage,
+  syncTranslationCountry,
+} from '@/lib/i18n';
 
 import { db } from './client';
 import migrations from './migrations/migrations';
-import { localizeSeedRecords, seedDatabase } from './seed';
+import { ensureProfileCountry, localizeSeedRecords, seedDatabase } from './seed';
 
 export type DatabaseSetupState =
   { status: 'pending' } | { status: 'ready' } | { status: 'error'; error: Error };
 
 /**
  * Açılışta migration'ları uygular, ardından hazır verileri (yalnızca ilk sefer) ekler (8.4).
- * Hazır kayıtların adları uygulama diline uydurulur; dil değişince de yeniden adlandırılır.
+ * Hazır kayıtların adları uygulama diline uydurulur; dil veya ülke değişince de yeniden adlandırılır.
  * Splash bu hook `pending` dışına çıkana kadar açık kalır.
  */
 export function useDatabaseSetup(): DatabaseSetupState {
@@ -27,7 +32,10 @@ export function useDatabaseSetup(): DatabaseSetupState {
     Promise.resolve()
       .then(() => {
         const language = resolveLanguage();
-        seedDatabase(db, { language, currency: deviceCurrency() });
+        seedDatabase(db, { language, currency: deviceCurrency(), country: deviceCountry() });
+        // Ülkesi olmayan eski kurulum bir kez türetilir; İngilizce metnin ABD / İngiltere sürümü
+        // işletme ülkesinden (ilk ekran çizilmeden).
+        syncTranslationCountry(ensureProfileCountry(db, language));
         localizeSeedRecords(db, language);
       })
       .then(
@@ -42,8 +50,10 @@ export function useDatabaseSetup(): DatabaseSetupState {
   const ready = migration.success && seed.done && !seed.error;
   useEffect(() => {
     if (!ready) return;
-    const onLanguageChanged = (language: string) => {
-      if (isSupportedLanguage(language)) localizeSeedRecords(db, language);
+    // Dil veya (İngilizcede) ülke değişince çeviri dosyası değişir: tr / en-US / en-GB.
+    const onLanguageChanged = (locale: string) => {
+      const language = languageOfLocale(locale);
+      if (language) localizeSeedRecords(db, language);
     };
     i18n.on('languageChanged', onLanguageChanged);
     return () => i18n.off('languageChanged', onLanguageChanged);

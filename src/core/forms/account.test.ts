@@ -87,3 +87,33 @@ describe('işletme profili form şeması', () => {
     );
   });
 });
+
+describe('banka bilgisi ülkeye göre', () => {
+  const bank = { ...EMPTY_ACCOUNT_FORM, type: 'bank' as const, name: 'Bank' };
+  const parse = (bankRef: 'iban' | 'gb' | 'us', iban: string) =>
+    createAccountFormSchema({ language: 'en', bankRef }).safeParse({ ...bank, iban });
+
+  it('İngiltere: IBAN doğrulanır, sort code + hesap no olduğu gibi saklanır', () => {
+    const iban = parse('gb', 'gb29 nwbk 6016 1331 9268 19');
+    expect(iban.success && iban.data.iban).toBe('GB29NWBK60161331926819');
+    expect(parse('gb', 'GB00 NWBK 6016 1331 9268 19').error?.issues[0]?.message).toBe(
+      'validation.ibanInvalid',
+    );
+    const sortCode = parse('gb', ' 20-00-00   12345678 ');
+    expect(sortCode.success && sortCode.data.iban).toBe('20-00-00 12345678');
+  });
+
+  it('ABD: routing + hesap no serbest, yalnızca harf/rakam/boşluk/tire', () => {
+    const routing = parse('us', '021000021 123456789');
+    expect(routing.success && routing.data.iban).toBe('021000021 123456789');
+    expect(parse('us', '021000021; DROP').error?.issues[0]?.message).toBe(
+      'validation.bankRefInvalid',
+    );
+  });
+
+  it('IBAN türünde sort code kabul edilmez', () => {
+    expect(parse('iban', '20-00-00 12345678').error?.issues[0]?.message).toBe(
+      'validation.ibanInvalid',
+    );
+  });
+});

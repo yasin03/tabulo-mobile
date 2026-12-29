@@ -6,20 +6,21 @@ import {
   CalendarClock,
   ChartNoAxesColumn,
   Coins,
-  DatabaseZap,
   Crown,
   DatabaseBackup,
-  FlaskConical,
+  DatabaseZap,
   EyeOff,
   Fingerprint,
+  FlaskConical,
+  Globe,
   Landmark,
   RotateCcw,
   ShieldCheck,
-  Vibrate,
   Tags,
+  Trash2,
   TrendingUpDown,
   TriangleAlert,
-  Trash2,
+  Vibrate,
 } from 'lucide-react-native';
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -66,7 +67,7 @@ export default function SettingsScreen() {
   const { t } = useTranslation();
   const colors = useColors();
   const profile = useBusinessProfile();
-  const { currency } = useMoney();
+  const { currency, country } = useMoney();
   const theme = usePreferences((s) => s.theme);
   const setTheme = usePreferences((s) => s.setTheme);
   const language = usePreferences((s) => s.language) ?? resolveLanguage();
@@ -148,6 +149,12 @@ export default function SettingsScreen() {
           label={t('settings.currency')}
           value={`${currency} (${CURRENCY_SYMBOLS[currency]})`}
           onPress={() => router.push('/settings/currency')}
+        />
+        <SettingsRow
+          icon={Globe}
+          label={t('settings.country')}
+          value={t(`country.names.${country}`)}
+          onPress={() => router.push('/settings/country')}
         />
       </SettingsGroup>
 

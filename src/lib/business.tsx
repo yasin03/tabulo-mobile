@@ -1,18 +1,28 @@
-import { createContext, useContext, useMemo, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useMemo, type ReactNode } from 'react';
 
+import { DEFAULT_COUNTRY, isCountry, type Country } from '@/core/country';
 import { formatMoney, formatSignedMoney, type Currency } from '@/core/money';
-import { defaultPhoneCountry } from '@/core/validation';
 import { businessProfileRepo, type BusinessProfile } from '@/db';
 import { useLiveQuery } from '@/db/useLiveQuery';
-import { useLanguage } from '@/lib/i18n';
+import { syncTranslationCountry, useLanguage } from '@/lib/i18n';
 
 const BusinessContext = createContext<BusinessProfile | null>(null);
 
 const getProfile = () => businessProfileRepo.get();
 
-/** İşletme profilini (para birimi vb.) tüm ekranlara sağlar; profil değişince güncellenir. */
+/** Profildeki ülke (açılışta boşsa doldurulur; yine de geçersiz değere karşı varsayılan). */
+function profileCountry(profile: BusinessProfile): Country {
+  return isCountry(profile.country) ? profile.country : DEFAULT_COUNTRY;
+}
+
+/** İşletme profilini (para birimi, ülke vb.) tüm ekranlara sağlar; profil değişince güncellenir. */
 export function BusinessProvider({ children }: { children: ReactNode }) {
   const { data } = useLiveQuery(getProfile);
+  const country = data ? profileCountry(data) : undefined;
+  // İngilizcede ülke ABD / İngiltere metnini seçer (ülke değişince de).
+  useEffect(() => {
+    if (country) syncTranslationCountry(country);
+  }, [country]);
   if (!data) return null;
   return <BusinessContext.Provider value={data}>{children}</BusinessContext.Provider>;
 }
@@ -23,18 +33,29 @@ export function useBusinessProfile(): BusinessProfile {
   return profile;
 }
 
-/** Tutar biçimlendirme: işletmenin para birimi + uygulama dili (6.1). */
+/** İşletmenin ülkesi: ülkeye özgü kurallar (src/core/country.ts). */
+export function useCountry(): Country {
+  return profileCountry(useBusinessProfile());
+}
+
+/**
+ * Tutar biçimlendirme: işletmenin para birimi + uygulama dili (6.1). `country` ülke kuralları için;
+ * `phoneCountry` "+" olmadan yazılan telefonun ülkesi (= işletme ülkesi).
+ */
 export function useMoney() {
   const language = useLanguage();
-  const currency = useBusinessProfile().currency as Currency;
+  const profile = useBusinessProfile();
+  const currency = profile.currency as Currency;
+  const country = profileCountry(profile);
   return useMemo(
     () => ({
       language,
       currency,
-      phoneCountry: defaultPhoneCountry(currency),
+      country,
+      phoneCountry: country,
       format: (minor: number) => formatMoney(minor, { currency, language }),
       formatSigned: (minor: number) => formatSignedMoney(minor, { currency, language }),
     }),
-    [language, currency],
+    [language, currency, country],
   );
 }
